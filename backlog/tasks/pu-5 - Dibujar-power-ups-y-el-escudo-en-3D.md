@@ -1,11 +1,11 @@
 ---
 id: PU-5
 title: Dibujar power-ups y el escudo en 3D
-status: in_review
+status: testing
 assignee:
   - '@worker-render'
 created_date: '2026-11-29T02:34:17Z'
-updated_date: '2026-11-29T02:37:50Z'
+updated_date: '2026-11-29T02:38:10Z'
 labels:
   - render
 dependencies: []
@@ -34,4 +34,6 @@ Toca: src/render/* (frame.ts, draw3d.ts, theme.ts) y en src/play/main.ts solo fr
 
 <!-- SECTION:NOTES:BEGIN -->
 Review fixes: power-up materials now shared (nothing to dispose on removal), PointLight dropped, literals moved to theme.ts. Still needs human visual check.
+
+Re-review PASS: shared geometries/materials, no per-power-up light, literals in theme, check green. Screenshot AC left for human.
 <!-- SECTION:NOTES:END -->
