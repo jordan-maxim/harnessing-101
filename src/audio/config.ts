@@ -15,5 +15,12 @@ export const audioConfig = {
     intervalMs: 100,
   },
 
+  /** Power-up sounds: oscillator type, start/end pitch (Hz), length (s) and loudness (0..1) of each note. */
+  powerUp: {
+    spawn: { type: 'sine', fromHz: 660, toHz: 990, length: 0.25, volume: 0.2 },
+    collect: { type: 'triangle', notes: [523, 659, 784], noteGap: 0.07, length: 0.22, volume: 0.3 },
+    shield: { type: 'square', fromHz: 1400, toHz: 500, length: 0.2, volume: 0.25, noiseHz: 6000, noiseVolume: 0.2 },
+  },
+
   engine: { idleHz: 52, movingHz: 68 },
 } as const;

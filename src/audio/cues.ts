@@ -2,7 +2,7 @@ import type { GameEvent, Position, Tank } from '../contract';
 import { audioConfig } from './config';
 
 /** Which sound to play and how loud (0..1). Pure data, so it can be tested without a speaker. */
-export type CueSound = 'fire' | 'hit' | 'explosion' | 'win' | 'lose';
+export type CueSound = 'fire' | 'hit' | 'explosion' | 'win' | 'lose' | 'powerup-spawn' | 'powerup-collect' | 'shield';
 
 export interface Cue {
   sound: CueSound;
@@ -39,6 +39,18 @@ export function cuesFor(events: GameEvent[], tanks: Tank[], listenerId: string):
         const at = positionOf(event.tankId);
         cues.push({ sound: 'explosion', volume: at ? volumeAt(listener, at) : 1 });
         if (event.tankId === listenerId) cues.push({ sound: 'lose', volume: 1 });
+        break;
+      }
+      case 'PowerUpSpawned':
+        cues.push({ sound: 'powerup-spawn', volume: volumeAt(listener, event.position) });
+        break;
+      case 'PowerUpCollected':
+        cues.push({ sound: 'powerup-collect', volume: volumeAt(listener, event.position) });
+        break;
+      case 'ShieldAbsorbed': {
+        // Replaces the hit sound: the engine emits no TankHit for a shielded tank.
+        const at = positionOf(event.tankId);
+        cues.push({ sound: 'shield', volume: at ? volumeAt(listener, at) : 1 });
         break;
       }
       case 'GameEnded':

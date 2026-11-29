@@ -60,4 +60,28 @@ describe('cuesFor', () => {
     expect(cuesFor(other, tanks, 'me')).toEqual([]);
     expect(cuesFor(draw, tanks, 'me')).toEqual([]);
   });
+
+  it('plays power-up and shield sounds, louder when close; a shield hit has no hit sound', () => {
+    const at = (x: number, y: number) => ({ x, y });
+    const spawned = (x: number, y: number): GameEvent => ({ type: 'PowerUpSpawned', turn: 0, powerUpId: 'pu', kind: 'shield', position: at(x, y) });
+    const collected = (id: string, x: number, y: number): GameEvent => ({ type: 'PowerUpCollected', turn: 0, powerUpId: 'pu', kind: 'shield', tankId: id, position: at(x, y) });
+    const absorbed = (id: string): GameEvent => ({ type: 'ShieldAbsorbed', turn: 0, tankId: id, shooterId: 'me', projectileId: 'p' });
+
+    const [sNear] = cuesFor([spawned(2, 0)], tanks, 'me');
+    const [sFar] = cuesFor([spawned(29, 29)], tanks, 'me');
+    expect(sNear?.sound).toBe('powerup-spawn');
+    expect(sNear?.volume).toBeGreaterThan(sFar?.volume ?? 1);
+    expect(sFar?.volume).toBe(audioConfig.minVolume);
+
+    const [cNear] = cuesFor([collected('near', 2, 0)], tanks, 'me');
+    const [cFar] = cuesFor([collected('far', 29, 29)], tanks, 'me');
+    expect(cNear?.sound).toBe('powerup-collect');
+    expect(cNear?.volume).toBeGreaterThan(cFar?.volume ?? 1);
+
+    const [aNear] = cuesFor([absorbed('near')], tanks, 'me');
+    const [aFar] = cuesFor([absorbed('far')], tanks, 'me');
+    expect(aNear?.sound).toBe('shield');
+    expect(aNear?.volume).toBeGreaterThan(aFar?.volume ?? 1);
+    expect(cuesFor([absorbed('near')], tanks, 'me').map((c) => c.sound)).toEqual(['shield']);
+  });
 });
