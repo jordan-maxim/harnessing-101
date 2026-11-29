@@ -75,6 +75,7 @@ function frameOf(current: Session): Frame {
     turn: current.state.turn,
     tanks: current.state.tanks,
     projectiles: current.state.projectiles,
+    powerUps: current.state.powerUps,
     events: current.events,
     result: ended?.type === 'GameEnded' ? { winnerId: ended.winnerId, reason: ended.reason } : null,
   };

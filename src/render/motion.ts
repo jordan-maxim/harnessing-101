@@ -45,3 +45,20 @@ export function projectilePoint(projectile: Projectile, previous: Frame | undefi
     projectile.position;
   return { x: lerp(before.x, projectile.position.x, t), y: lerp(before.y, projectile.position.y, t) };
 }
+
+/** Smooth 0..1..0 wave with the given period; used for bobbing and pulsing. */
+export function wave(nowMs: number, periodMs: number): number {
+  return (1 - Math.cos((nowMs / periodMs) * FULL_TURN)) / 2;
+}
+
+/** Tanks whose shield took a shot in this frame's tick. */
+export function absorbedTankIds(frame: Frame): Set<string> {
+  return new Set(frame.events.flatMap((e) => (e.type === 'ShieldAbsorbed' ? [e.tankId] : [])));
+}
+
+/** Which ids to create and which to drop so the drawn set matches the wanted one. */
+export function diffIds(drawn: Iterable<string>, wanted: Iterable<string>): { add: string[]; remove: string[] } {
+  const have = new Set(drawn);
+  const want = new Set(wanted);
+  return { add: [...want].filter((id) => !have.has(id)), remove: [...have].filter((id) => !want.has(id)) };
+}
