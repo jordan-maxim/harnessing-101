@@ -1,0 +1,2380 @@
+{
+ "seed": 7,
+ "map": {
+  "width": 30,
+  "height": 30,
+  "walls": [
+   {
+    "x": 3,
+    "y": 3
+   },
+   {
+    "x": 26,
+    "y": 3
+   },
+   {
+    "x": 3,
+    "y": 4
+   },
+   {
+    "x": 9,
+    "y": 4
+   },
+   {
+    "x": 10,
+    "y": 4
+   },
+   {
+    "x": 11,
+    "y": 4
+   },
+   {
+    "x": 18,
+    "y": 4
+   },
+   {
+    "x": 19,
+    "y": 4
+   },
+   {
+    "x": 20,
+    "y": 4
+   },
+   {
+    "x": 26,
+    "y": 4
+   },
+   {
+    "x": 3,
+    "y": 5
+   },
+   {
+    "x": 26,
+    "y": 5
+   },
+   {
+    "x": 6,
+    "y": 7
+   },
+   {
+    "x": 7,
+    "y": 7
+   },
+   {
+    "x": 22,
+    "y": 7
+   },
+   {
+    "x": 23,
+    "y": 7
+   },
+   {
+    "x": 6,
+    "y": 8
+   },
+   {
+    "x": 23,
+    "y": 8
+   },
+   {
+    "x": 2,
+    "y": 10
+   },
+   {
+    "x": 3,
+    "y": 10
+   },
+   {
+    "x": 4,
+    "y": 10
+   },
+   {
+    "x": 25,
+    "y": 10
+   },
+   {
+    "x": 26,
+    "y": 10
+   },
+   {
+    "x": 27,
+    "y": 10
+   },
+   {
+    "x": 9,
+    "y": 12
+   },
+   {
+    "x": 20,
+    "y": 12
+   },
+   {
+    "x": 9,
+    "y": 17
+   },
+   {
+    "x": 20,
+    "y": 17
+   },
+   {
+    "x": 2,
+    "y": 19
+   },
+   {
+    "x": 3,
+    "y": 19
+   },
+   {
+    "x": 4,
+    "y": 19
+   },
+   {
+    "x": 25,
+    "y": 19
+   },
+   {
+    "x": 26,
+    "y": 19
+   },
+   {
+    "x": 27,
+    "y": 19
+   },
+   {
+    "x": 6,
+    "y": 21
+   },
+   {
+    "x": 23,
+    "y": 21
+   },
+   {
+    "x": 6,
+    "y": 22
+   },
+   {
+    "x": 7,
+    "y": 22
+   },
+   {
+    "x": 22,
+    "y": 22
+   },
+   {
+    "x": 23,
+    "y": 22
+   },
+   {
+    "x": 3,
+    "y": 24
+   },
+   {
+    "x": 26,
+    "y": 24
+   },
+   {
+    "x": 3,
+    "y": 25
+   },
+   {
+    "x": 9,
+    "y": 25
+   },
+   {
+    "x": 10,
+    "y": 25
+   },
+   {
+    "x": 11,
+    "y": 25
+   },
+   {
+    "x": 18,
+    "y": 25
+   },
+   {
+    "x": 19,
+    "y": 25
+   },
+   {
+    "x": 20,
+    "y": 25
+   },
+   {
+    "x": 26,
+    "y": 25
+   },
+   {
+    "x": 3,
+    "y": 26
+   },
+   {
+    "x": 26,
+    "y": 26
+   }
+  ],
+  "spawns": [
+   {
+    "position": {
+     "x": 2,
+     "y": 2
+    },
+    "facing": "E"
+   },
+   {
+    "position": {
+     "x": 27,
+     "y": 27
+    },
+    "facing": "W"
+   },
+   {
+    "position": {
+     "x": 27,
+     "y": 3
+    },
+    "facing": "W"
+   },
+   {
+    "position": {
+     "x": 2,
+     "y": 26
+    },
+    "facing": "E"
+   }
+  ]
+ },
+ "bots": [
+  "hunter",
+  "hunter",
+  "hunter",
+  "wanderer"
+ ],
+ "events": [
+  {
+   "type": "TankTurned",
+   "turn": 0,
+   "tankId": "tank-0",
+   "from": "E",
+   "to": "S"
+  },
+  {
+   "type": "TankTurned",
+   "turn": 0,
+   "tankId": "tank-1",
+   "from": "W",
+   "to": "N"
+  },
+  {
+   "type": "TankTurned",
+   "turn": 0,
+   "tankId": "tank-3",
+   "from": "E",
+   "to": "N"
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 0
+  },
+  {
+   "type": "TankMoved",
+   "turn": 1,
+   "tankId": "tank-0",
+   "from": {
+    "x": 2,
+    "y": 2
+   },
+   "to": {
+    "x": 2,
+    "y": 3
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 1,
+   "tankId": "tank-1",
+   "from": {
+    "x": 27,
+    "y": 27
+   },
+   "to": {
+    "x": 27,
+    "y": 26
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 1,
+   "tankId": "tank-3",
+   "from": {
+    "x": 2,
+    "y": 26
+   },
+   "to": {
+    "x": 2,
+    "y": 25
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 1
+  },
+  {
+   "type": "TankMoved",
+   "turn": 2,
+   "tankId": "tank-3",
+   "from": {
+    "x": 2,
+    "y": 25
+   },
+   "to": {
+    "x": 2,
+    "y": 24
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 2
+  },
+  {
+   "type": "TankMoved",
+   "turn": 3,
+   "tankId": "tank-1",
+   "from": {
+    "x": 27,
+    "y": 26
+   },
+   "to": {
+    "x": 27,
+    "y": 25
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 3,
+   "tankId": "tank-2",
+   "from": "W",
+   "to": "N"
+  },
+  {
+   "type": "TankTurned",
+   "turn": 3,
+   "tankId": "tank-3",
+   "from": "N",
+   "to": "W"
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 3
+  },
+  {
+   "type": "TankMoved",
+   "turn": 4,
+   "tankId": "tank-0",
+   "from": {
+    "x": 2,
+    "y": 3
+   },
+   "to": {
+    "x": 2,
+    "y": 4
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 4,
+   "tankId": "tank-2",
+   "from": "N",
+   "to": "E"
+  },
+  {
+   "type": "TankMoved",
+   "turn": 4,
+   "tankId": "tank-3",
+   "from": {
+    "x": 2,
+    "y": 24
+   },
+   "to": {
+    "x": 1,
+    "y": 24
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 4
+  },
+  {
+   "type": "TankTurned",
+   "turn": 5,
+   "tankId": "tank-0",
+   "from": "S",
+   "to": "E"
+  },
+  {
+   "type": "TankMoved",
+   "turn": 5,
+   "tankId": "tank-1",
+   "from": {
+    "x": 27,
+    "y": 25
+   },
+   "to": {
+    "x": 27,
+    "y": 24
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 5,
+   "tankId": "tank-3",
+   "from": {
+    "x": 1,
+    "y": 24
+   },
+   "to": {
+    "x": 0,
+    "y": 24
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 5
+  },
+  {
+   "type": "TankTurned",
+   "turn": 6,
+   "tankId": "tank-0",
+   "from": "E",
+   "to": "S"
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 6,
+   "projectileId": "proj-0",
+   "tankId": "tank-3",
+   "position": {
+    "x": 0,
+    "y": 24
+   },
+   "facing": "W"
+  },
+  {
+   "type": "ProjectileExpired",
+   "turn": 6,
+   "projectileId": "proj-0",
+   "reason": "bounds",
+   "target": {
+    "x": -1,
+    "y": 24
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 6
+  },
+  {
+   "type": "TankMoved",
+   "turn": 7,
+   "tankId": "tank-1",
+   "from": {
+    "x": 27,
+    "y": 24
+   },
+   "to": {
+    "x": 27,
+    "y": 23
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 7,
+   "tankId": "tank-2",
+   "from": {
+    "x": 27,
+    "y": 3
+   },
+   "to": {
+    "x": 28,
+    "y": 3
+   }
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 7,
+   "projectileId": "proj-1",
+   "tankId": "tank-3",
+   "position": {
+    "x": 0,
+    "y": 24
+   },
+   "facing": "W"
+  },
+  {
+   "type": "ProjectileExpired",
+   "turn": 7,
+   "projectileId": "proj-1",
+   "reason": "bounds",
+   "target": {
+    "x": -1,
+    "y": 24
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 7
+  },
+  {
+   "type": "TankTurned",
+   "turn": 8,
+   "tankId": "tank-1",
+   "from": "N",
+   "to": "E"
+  },
+  {
+   "type": "TankTurned",
+   "turn": 8,
+   "tankId": "tank-2",
+   "from": "E",
+   "to": "S"
+  },
+  {
+   "type": "TankTurned",
+   "turn": 8,
+   "tankId": "tank-3",
+   "from": "W",
+   "to": "N"
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 8
+  },
+  {
+   "type": "TankTurned",
+   "turn": 9,
+   "tankId": "tank-1",
+   "from": "E",
+   "to": "N"
+  },
+  {
+   "type": "TankMoved",
+   "turn": 9,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 3
+   },
+   "to": {
+    "x": 28,
+    "y": 4
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 9,
+   "tankId": "tank-3",
+   "from": {
+    "x": 0,
+    "y": 24
+   },
+   "to": {
+    "x": 0,
+    "y": 23
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 9
+  },
+  {
+   "type": "TankMoved",
+   "turn": 10,
+   "tankId": "tank-0",
+   "from": {
+    "x": 2,
+    "y": 4
+   },
+   "to": {
+    "x": 2,
+    "y": 5
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 10,
+   "tankId": "tank-1",
+   "from": "N",
+   "to": "W"
+  },
+  {
+   "type": "TankMoved",
+   "turn": 10,
+   "tankId": "tank-3",
+   "from": {
+    "x": 0,
+    "y": 23
+   },
+   "to": {
+    "x": 0,
+    "y": 22
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 10
+  },
+  {
+   "type": "TankMoved",
+   "turn": 11,
+   "tankId": "tank-0",
+   "from": {
+    "x": 2,
+    "y": 5
+   },
+   "to": {
+    "x": 2,
+    "y": 6
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 11,
+   "tankId": "tank-1",
+   "from": "W",
+   "to": "N"
+  },
+  {
+   "type": "TankMoved",
+   "turn": 11,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 4
+   },
+   "to": {
+    "x": 28,
+    "y": 5
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 11
+  },
+  {
+   "type": "TankMoved",
+   "turn": 12,
+   "tankId": "tank-1",
+   "from": {
+    "x": 27,
+    "y": 23
+   },
+   "to": {
+    "x": 27,
+    "y": 22
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 12,
+   "tankId": "tank-3",
+   "from": {
+    "x": 0,
+    "y": 22
+   },
+   "to": {
+    "x": 0,
+    "y": 21
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 12
+  },
+  {
+   "type": "TankTurned",
+   "turn": 13,
+   "tankId": "tank-0",
+   "from": "S",
+   "to": "E"
+  },
+  {
+   "type": "TankMoved",
+   "turn": 13,
+   "tankId": "tank-1",
+   "from": {
+    "x": 27,
+    "y": 22
+   },
+   "to": {
+    "x": 27,
+    "y": 21
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 13,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 5
+   },
+   "to": {
+    "x": 28,
+    "y": 6
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 13,
+   "tankId": "tank-3",
+   "from": "N",
+   "to": "W"
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 13
+  },
+  {
+   "type": "TankTurned",
+   "turn": 14,
+   "tankId": "tank-0",
+   "from": "E",
+   "to": "S"
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 14
+  },
+  {
+   "type": "TankMoved",
+   "turn": 15,
+   "tankId": "tank-0",
+   "from": {
+    "x": 2,
+    "y": 6
+   },
+   "to": {
+    "x": 2,
+    "y": 7
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 15,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 6
+   },
+   "to": {
+    "x": 28,
+    "y": 7
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 15,
+   "tankId": "tank-3",
+   "from": "W",
+   "to": "N"
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 15
+  },
+  {
+   "type": "TankMoved",
+   "turn": 16,
+   "tankId": "tank-0",
+   "from": {
+    "x": 2,
+    "y": 7
+   },
+   "to": {
+    "x": 2,
+    "y": 8
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 16,
+   "tankId": "tank-1",
+   "from": {
+    "x": 27,
+    "y": 21
+   },
+   "to": {
+    "x": 27,
+    "y": 20
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 16,
+   "tankId": "tank-3",
+   "from": {
+    "x": 0,
+    "y": 21
+   },
+   "to": {
+    "x": 0,
+    "y": 20
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 16
+  },
+  {
+   "type": "TankMoved",
+   "turn": 17,
+   "tankId": "tank-0",
+   "from": {
+    "x": 2,
+    "y": 8
+   },
+   "to": {
+    "x": 2,
+    "y": 9
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 17,
+   "tankId": "tank-1",
+   "from": "N",
+   "to": "E"
+  },
+  {
+   "type": "TankMoved",
+   "turn": 17,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 7
+   },
+   "to": {
+    "x": 28,
+    "y": 8
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 17,
+   "tankId": "tank-3",
+   "from": {
+    "x": 0,
+    "y": 20
+   },
+   "to": {
+    "x": 0,
+    "y": 19
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 17
+  },
+  {
+   "type": "TankTurned",
+   "turn": 18,
+   "tankId": "tank-0",
+   "from": "S",
+   "to": "W"
+  },
+  {
+   "type": "TankMoved",
+   "turn": 18,
+   "tankId": "tank-1",
+   "from": {
+    "x": 27,
+    "y": 20
+   },
+   "to": {
+    "x": 28,
+    "y": 20
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 18,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 8
+   },
+   "to": {
+    "x": 28,
+    "y": 9
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 18,
+   "tankId": "tank-3",
+   "from": "N",
+   "to": "W"
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 18
+  },
+  {
+   "type": "TankMoved",
+   "turn": 19,
+   "tankId": "tank-0",
+   "from": {
+    "x": 2,
+    "y": 9
+   },
+   "to": {
+    "x": 1,
+    "y": 9
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 19,
+   "tankId": "tank-1",
+   "from": "E",
+   "to": "N"
+  },
+  {
+   "type": "TankBlocked",
+   "turn": 19,
+   "tankId": "tank-3",
+   "reason": "bounds",
+   "target": {
+    "x": -1,
+    "y": 19
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 19
+  },
+  {
+   "type": "TankTurned",
+   "turn": 20,
+   "tankId": "tank-0",
+   "from": "W",
+   "to": "S"
+  },
+  {
+   "type": "TankTurned",
+   "turn": 20,
+   "tankId": "tank-3",
+   "from": "W",
+   "to": "S"
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 20,
+   "projectileId": "proj-2",
+   "tankId": "tank-2",
+   "position": {
+    "x": 28,
+    "y": 9
+   },
+   "facing": "S"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 20,
+   "projectileId": "proj-2",
+   "from": {
+    "x": 28,
+    "y": 9
+   },
+   "to": {
+    "x": 28,
+    "y": 10
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 20
+  },
+  {
+   "type": "TankMoved",
+   "turn": 21,
+   "tankId": "tank-0",
+   "from": {
+    "x": 1,
+    "y": 9
+   },
+   "to": {
+    "x": 1,
+    "y": 10
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 21,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 9
+   },
+   "to": {
+    "x": 28,
+    "y": 10
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 21,
+   "tankId": "tank-3",
+   "from": "S",
+   "to": "E"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 21,
+   "projectileId": "proj-2",
+   "from": {
+    "x": 28,
+    "y": 10
+   },
+   "to": {
+    "x": 28,
+    "y": 12
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 21
+  },
+  {
+   "type": "TankMoved",
+   "turn": 22,
+   "tankId": "tank-0",
+   "from": {
+    "x": 1,
+    "y": 10
+   },
+   "to": {
+    "x": 1,
+    "y": 11
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 22,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 10
+   },
+   "to": {
+    "x": 28,
+    "y": 11
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 22,
+   "projectileId": "proj-2",
+   "from": {
+    "x": 28,
+    "y": 12
+   },
+   "to": {
+    "x": 28,
+    "y": 14
+   }
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 22,
+   "projectileId": "proj-3",
+   "tankId": "tank-1",
+   "position": {
+    "x": 28,
+    "y": 20
+   },
+   "facing": "N"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 22,
+   "projectileId": "proj-3",
+   "from": {
+    "x": 28,
+    "y": 20
+   },
+   "to": {
+    "x": 28,
+    "y": 19
+   }
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 22,
+   "projectileId": "proj-4",
+   "tankId": "tank-3",
+   "position": {
+    "x": 0,
+    "y": 19
+   },
+   "facing": "E"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 22,
+   "projectileId": "proj-4",
+   "from": {
+    "x": 0,
+    "y": 19
+   },
+   "to": {
+    "x": 1,
+    "y": 19
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 22
+  },
+  {
+   "type": "TankMoved",
+   "turn": 23,
+   "tankId": "tank-0",
+   "from": {
+    "x": 1,
+    "y": 11
+   },
+   "to": {
+    "x": 1,
+    "y": 12
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 23,
+   "tankId": "tank-1",
+   "from": {
+    "x": 28,
+    "y": 20
+   },
+   "to": {
+    "x": 28,
+    "y": 19
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 23,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 11
+   },
+   "to": {
+    "x": 28,
+    "y": 12
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 23,
+   "tankId": "tank-3",
+   "from": {
+    "x": 0,
+    "y": 19
+   },
+   "to": {
+    "x": 1,
+    "y": 19
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 23,
+   "projectileId": "proj-2",
+   "from": {
+    "x": 28,
+    "y": 14
+   },
+   "to": {
+    "x": 28,
+    "y": 16
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 23,
+   "projectileId": "proj-3",
+   "from": {
+    "x": 28,
+    "y": 19
+   },
+   "to": {
+    "x": 28,
+    "y": 17
+   }
+  },
+  {
+   "type": "ProjectileExpired",
+   "turn": 23,
+   "projectileId": "proj-4",
+   "reason": "wall",
+   "target": {
+    "x": 2,
+    "y": 19
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 23
+  },
+  {
+   "type": "TankMoved",
+   "turn": 24,
+   "tankId": "tank-1",
+   "from": {
+    "x": 28,
+    "y": 19
+   },
+   "to": {
+    "x": 28,
+    "y": 18
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 24,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 12
+   },
+   "to": {
+    "x": 28,
+    "y": 13
+   }
+  },
+  {
+   "type": "TankBlocked",
+   "turn": 24,
+   "tankId": "tank-3",
+   "reason": "wall",
+   "target": {
+    "x": 2,
+    "y": 19
+   }
+  },
+  {
+   "type": "TankHit",
+   "turn": 24,
+   "tankId": "tank-1",
+   "shooterId": "tank-2",
+   "projectileId": "proj-2",
+   "hp": 2
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 24,
+   "projectileId": "proj-3",
+   "from": {
+    "x": 28,
+    "y": 17
+   },
+   "to": {
+    "x": 28,
+    "y": 15
+   }
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 24,
+   "projectileId": "proj-5",
+   "tankId": "tank-0",
+   "position": {
+    "x": 1,
+    "y": 12
+   },
+   "facing": "S"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 24,
+   "projectileId": "proj-5",
+   "from": {
+    "x": 1,
+    "y": 12
+   },
+   "to": {
+    "x": 1,
+    "y": 13
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 24
+  },
+  {
+   "type": "TankMoved",
+   "turn": 25,
+   "tankId": "tank-0",
+   "from": {
+    "x": 1,
+    "y": 12
+   },
+   "to": {
+    "x": 1,
+    "y": 13
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 25,
+   "tankId": "tank-3",
+   "from": "E",
+   "to": "S"
+  },
+  {
+   "type": "TankHit",
+   "turn": 25,
+   "tankId": "tank-2",
+   "shooterId": "tank-1",
+   "projectileId": "proj-3",
+   "hp": 2
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 25,
+   "projectileId": "proj-5",
+   "from": {
+    "x": 1,
+    "y": 13
+   },
+   "to": {
+    "x": 1,
+    "y": 15
+   }
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 25,
+   "projectileId": "proj-6",
+   "tankId": "tank-2",
+   "position": {
+    "x": 28,
+    "y": 13
+   },
+   "facing": "S"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 25,
+   "projectileId": "proj-6",
+   "from": {
+    "x": 28,
+    "y": 13
+   },
+   "to": {
+    "x": 28,
+    "y": 14
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 25
+  },
+  {
+   "type": "TankMoved",
+   "turn": 26,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 13
+   },
+   "to": {
+    "x": 28,
+    "y": 14
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 26,
+   "tankId": "tank-3",
+   "from": {
+    "x": 1,
+    "y": 19
+   },
+   "to": {
+    "x": 1,
+    "y": 20
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 26,
+   "projectileId": "proj-5",
+   "from": {
+    "x": 1,
+    "y": 15
+   },
+   "to": {
+    "x": 1,
+    "y": 17
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 26,
+   "projectileId": "proj-6",
+   "from": {
+    "x": 28,
+    "y": 14
+   },
+   "to": {
+    "x": 28,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 26
+  },
+  {
+   "type": "TankMoved",
+   "turn": 27,
+   "tankId": "tank-0",
+   "from": {
+    "x": 1,
+    "y": 13
+   },
+   "to": {
+    "x": 1,
+    "y": 14
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 27,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 14
+   },
+   "to": {
+    "x": 28,
+    "y": 15
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 27,
+   "tankId": "tank-3",
+   "from": {
+    "x": 1,
+    "y": 20
+   },
+   "to": {
+    "x": 1,
+    "y": 21
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 27,
+   "projectileId": "proj-5",
+   "from": {
+    "x": 1,
+    "y": 17
+   },
+   "to": {
+    "x": 1,
+    "y": 19
+   }
+  },
+  {
+   "type": "TankHit",
+   "turn": 27,
+   "tankId": "tank-1",
+   "shooterId": "tank-2",
+   "projectileId": "proj-6",
+   "hp": 1
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 27
+  },
+  {
+   "type": "TankMoved",
+   "turn": 28,
+   "tankId": "tank-0",
+   "from": {
+    "x": 1,
+    "y": 14
+   },
+   "to": {
+    "x": 1,
+    "y": 15
+   }
+  },
+  {
+   "type": "TankHit",
+   "turn": 28,
+   "tankId": "tank-3",
+   "shooterId": "tank-0",
+   "projectileId": "proj-5",
+   "hp": 2
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 28,
+   "projectileId": "proj-7",
+   "tankId": "tank-1",
+   "position": {
+    "x": 28,
+    "y": 18
+   },
+   "facing": "N"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 28,
+   "projectileId": "proj-7",
+   "from": {
+    "x": 28,
+    "y": 18
+   },
+   "to": {
+    "x": 28,
+    "y": 17
+   }
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 28,
+   "projectileId": "proj-8",
+   "tankId": "tank-2",
+   "position": {
+    "x": 28,
+    "y": 15
+   },
+   "facing": "S"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 28,
+   "projectileId": "proj-8",
+   "from": {
+    "x": 28,
+    "y": 15
+   },
+   "to": {
+    "x": 28,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 28
+  },
+  {
+   "type": "TankMoved",
+   "turn": 29,
+   "tankId": "tank-1",
+   "from": {
+    "x": 28,
+    "y": 18
+   },
+   "to": {
+    "x": 28,
+    "y": 17
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 29,
+   "tankId": "tank-3",
+   "from": "S",
+   "to": "W"
+  },
+  {
+   "type": "TankHit",
+   "turn": 29,
+   "tankId": "tank-2",
+   "shooterId": "tank-1",
+   "projectileId": "proj-7",
+   "hp": 1
+  },
+  {
+   "type": "TankHit",
+   "turn": 29,
+   "tankId": "tank-1",
+   "shooterId": "tank-2",
+   "projectileId": "proj-8",
+   "hp": 0
+  },
+  {
+   "type": "TankDestroyed",
+   "turn": 29,
+   "tankId": "tank-1"
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 29,
+   "projectileId": "proj-9",
+   "tankId": "tank-0",
+   "position": {
+    "x": 1,
+    "y": 15
+   },
+   "facing": "S"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 29,
+   "projectileId": "proj-9",
+   "from": {
+    "x": 1,
+    "y": 15
+   },
+   "to": {
+    "x": 1,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 29
+  },
+  {
+   "type": "TankMoved",
+   "turn": 30,
+   "tankId": "tank-0",
+   "from": {
+    "x": 1,
+    "y": 15
+   },
+   "to": {
+    "x": 1,
+    "y": 16
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 30,
+   "tankId": "tank-2",
+   "from": "S",
+   "to": "W"
+  },
+  {
+   "type": "TankTurned",
+   "turn": 30,
+   "tankId": "tank-3",
+   "from": "W",
+   "to": "N"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 30,
+   "projectileId": "proj-9",
+   "from": {
+    "x": 1,
+    "y": 16
+   },
+   "to": {
+    "x": 1,
+    "y": 18
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 30
+  },
+  {
+   "type": "TankTurned",
+   "turn": 31,
+   "tankId": "tank-2",
+   "from": "W",
+   "to": "S"
+  },
+  {
+   "type": "TankMoved",
+   "turn": 31,
+   "tankId": "tank-3",
+   "from": {
+    "x": 1,
+    "y": 21
+   },
+   "to": {
+    "x": 1,
+    "y": 20
+   }
+  },
+  {
+   "type": "TankHit",
+   "turn": 31,
+   "tankId": "tank-3",
+   "shooterId": "tank-0",
+   "projectileId": "proj-9",
+   "hp": 1
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 31
+  },
+  {
+   "type": "TankMoved",
+   "turn": 32,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 15
+   },
+   "to": {
+    "x": 28,
+    "y": 16
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 32,
+   "tankId": "tank-3",
+   "from": {
+    "x": 1,
+    "y": 20
+   },
+   "to": {
+    "x": 1,
+    "y": 19
+   }
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 32,
+   "projectileId": "proj-10",
+   "tankId": "tank-0",
+   "position": {
+    "x": 1,
+    "y": 16
+   },
+   "facing": "S"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 32,
+   "projectileId": "proj-10",
+   "from": {
+    "x": 1,
+    "y": 16
+   },
+   "to": {
+    "x": 1,
+    "y": 17
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 32
+  },
+  {
+   "type": "TankMoved",
+   "turn": 33,
+   "tankId": "tank-0",
+   "from": {
+    "x": 1,
+    "y": 16
+   },
+   "to": {
+    "x": 1,
+    "y": 17
+   }
+  },
+  {
+   "type": "TankTurned",
+   "turn": 33,
+   "tankId": "tank-3",
+   "from": "N",
+   "to": "E"
+  },
+  {
+   "type": "TankHit",
+   "turn": 33,
+   "tankId": "tank-3",
+   "shooterId": "tank-0",
+   "projectileId": "proj-10",
+   "hp": 0
+  },
+  {
+   "type": "TankDestroyed",
+   "turn": 33,
+   "tankId": "tank-3"
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 33
+  },
+  {
+   "type": "TankTurned",
+   "turn": 34,
+   "tankId": "tank-0",
+   "from": "S",
+   "to": "W"
+  },
+  {
+   "type": "TankTurned",
+   "turn": 34,
+   "tankId": "tank-2",
+   "from": "S",
+   "to": "W"
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 34
+  },
+  {
+   "type": "TankTurned",
+   "turn": 35,
+   "tankId": "tank-0",
+   "from": "W",
+   "to": "N"
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 35
+  },
+  {
+   "type": "TankMoved",
+   "turn": 36,
+   "tankId": "tank-2",
+   "from": {
+    "x": 28,
+    "y": 16
+   },
+   "to": {
+    "x": 27,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 36
+  },
+  {
+   "type": "TankMoved",
+   "turn": 37,
+   "tankId": "tank-0",
+   "from": {
+    "x": 1,
+    "y": 17
+   },
+   "to": {
+    "x": 1,
+    "y": 16
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 37,
+   "tankId": "tank-2",
+   "from": {
+    "x": 27,
+    "y": 16
+   },
+   "to": {
+    "x": 26,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 37
+  },
+  {
+   "type": "TankMoved",
+   "turn": 38,
+   "tankId": "tank-2",
+   "from": {
+    "x": 26,
+    "y": 16
+   },
+   "to": {
+    "x": 25,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 38
+  },
+  {
+   "type": "TankTurned",
+   "turn": 39,
+   "tankId": "tank-0",
+   "from": "N",
+   "to": "E"
+  },
+  {
+   "type": "TankMoved",
+   "turn": 39,
+   "tankId": "tank-2",
+   "from": {
+    "x": 25,
+    "y": 16
+   },
+   "to": {
+    "x": 24,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 39
+  },
+  {
+   "type": "TankMoved",
+   "turn": 40,
+   "tankId": "tank-0",
+   "from": {
+    "x": 1,
+    "y": 16
+   },
+   "to": {
+    "x": 2,
+    "y": 16
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 40,
+   "tankId": "tank-2",
+   "from": {
+    "x": 24,
+    "y": 16
+   },
+   "to": {
+    "x": 23,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 40
+  },
+  {
+   "type": "TankMoved",
+   "turn": 41,
+   "tankId": "tank-0",
+   "from": {
+    "x": 2,
+    "y": 16
+   },
+   "to": {
+    "x": 3,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 41
+  },
+  {
+   "type": "TankMoved",
+   "turn": 42,
+   "tankId": "tank-2",
+   "from": {
+    "x": 23,
+    "y": 16
+   },
+   "to": {
+    "x": 22,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 42
+  },
+  {
+   "type": "TankMoved",
+   "turn": 43,
+   "tankId": "tank-0",
+   "from": {
+    "x": 3,
+    "y": 16
+   },
+   "to": {
+    "x": 4,
+    "y": 16
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 43,
+   "tankId": "tank-2",
+   "from": {
+    "x": 22,
+    "y": 16
+   },
+   "to": {
+    "x": 21,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 43
+  },
+  {
+   "type": "TankMoved",
+   "turn": 44,
+   "tankId": "tank-2",
+   "from": {
+    "x": 21,
+    "y": 16
+   },
+   "to": {
+    "x": 20,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 44
+  },
+  {
+   "type": "TankMoved",
+   "turn": 45,
+   "tankId": "tank-0",
+   "from": {
+    "x": 4,
+    "y": 16
+   },
+   "to": {
+    "x": 5,
+    "y": 16
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 45,
+   "tankId": "tank-2",
+   "from": {
+    "x": 20,
+    "y": 16
+   },
+   "to": {
+    "x": 19,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 45
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 46,
+   "projectileId": "proj-11",
+   "tankId": "tank-2",
+   "position": {
+    "x": 19,
+    "y": 16
+   },
+   "facing": "W"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 46,
+   "projectileId": "proj-11",
+   "from": {
+    "x": 19,
+    "y": 16
+   },
+   "to": {
+    "x": 18,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 46
+  },
+  {
+   "type": "TankMoved",
+   "turn": 47,
+   "tankId": "tank-2",
+   "from": {
+    "x": 19,
+    "y": 16
+   },
+   "to": {
+    "x": 18,
+    "y": 16
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 47,
+   "projectileId": "proj-11",
+   "from": {
+    "x": 18,
+    "y": 16
+   },
+   "to": {
+    "x": 16,
+    "y": 16
+   }
+  },
+  {
+   "type": "ProjectileFired",
+   "turn": 47,
+   "projectileId": "proj-12",
+   "tankId": "tank-0",
+   "position": {
+    "x": 5,
+    "y": 16
+   },
+   "facing": "E"
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 47,
+   "projectileId": "proj-12",
+   "from": {
+    "x": 5,
+    "y": 16
+   },
+   "to": {
+    "x": 6,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 47
+  },
+  {
+   "type": "TankMoved",
+   "turn": 48,
+   "tankId": "tank-0",
+   "from": {
+    "x": 5,
+    "y": 16
+   },
+   "to": {
+    "x": 6,
+    "y": 16
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 48,
+   "tankId": "tank-2",
+   "from": {
+    "x": 18,
+    "y": 16
+   },
+   "to": {
+    "x": 17,
+    "y": 16
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 48,
+   "projectileId": "proj-11",
+   "from": {
+    "x": 16,
+    "y": 16
+   },
+   "to": {
+    "x": 14,
+    "y": 16
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 48,
+   "projectileId": "proj-12",
+   "from": {
+    "x": 6,
+    "y": 16
+   },
+   "to": {
+    "x": 8,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 48
+  },
+  {
+   "type": "TankMoved",
+   "turn": 49,
+   "tankId": "tank-0",
+   "from": {
+    "x": 6,
+    "y": 16
+   },
+   "to": {
+    "x": 7,
+    "y": 16
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 49,
+   "tankId": "tank-2",
+   "from": {
+    "x": 17,
+    "y": 16
+   },
+   "to": {
+    "x": 16,
+    "y": 16
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 49,
+   "projectileId": "proj-11",
+   "from": {
+    "x": 14,
+    "y": 16
+   },
+   "to": {
+    "x": 12,
+    "y": 16
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 49,
+   "projectileId": "proj-12",
+   "from": {
+    "x": 8,
+    "y": 16
+   },
+   "to": {
+    "x": 10,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 49
+  },
+  {
+   "type": "TankMoved",
+   "turn": 50,
+   "tankId": "tank-0",
+   "from": {
+    "x": 7,
+    "y": 16
+   },
+   "to": {
+    "x": 8,
+    "y": 16
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 50,
+   "tankId": "tank-2",
+   "from": {
+    "x": 16,
+    "y": 16
+   },
+   "to": {
+    "x": 15,
+    "y": 16
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 50,
+   "projectileId": "proj-11",
+   "from": {
+    "x": 12,
+    "y": 16
+   },
+   "to": {
+    "x": 10,
+    "y": 16
+   }
+  },
+  {
+   "type": "ProjectileMoved",
+   "turn": 50,
+   "projectileId": "proj-12",
+   "from": {
+    "x": 10,
+    "y": 16
+   },
+   "to": {
+    "x": 12,
+    "y": 16
+   }
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 50
+  },
+  {
+   "type": "TankMoved",
+   "turn": 51,
+   "tankId": "tank-0",
+   "from": {
+    "x": 8,
+    "y": 16
+   },
+   "to": {
+    "x": 9,
+    "y": 16
+   }
+  },
+  {
+   "type": "TankMoved",
+   "turn": 51,
+   "tankId": "tank-2",
+   "from": {
+    "x": 15,
+    "y": 16
+   },
+   "to": {
+    "x": 14,
+    "y": 16
+   }
+  },
+  {
+   "type": "TankHit",
+   "turn": 51,
+   "tankId": "tank-0",
+   "shooterId": "tank-2",
+   "projectileId": "proj-11",
+   "hp": 2
+  },
+  {
+   "type": "TankHit",
+   "turn": 51,
+   "tankId": "tank-2",
+   "shooterId": "tank-0",
+   "projectileId": "proj-12",
+   "hp": 0
+  },
+  {
+   "type": "TankDestroyed",
+   "turn": 51,
+   "tankId": "tank-2"
+  },
+  {
+   "type": "TurnEnded",
+   "turn": 51
+  },
+  {
+   "type": "GameEnded",
+   "turn": 51,
+   "winnerId": "tank-0",
+   "reason": "last-standing"
+  }
+ ]
+}
