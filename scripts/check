@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# The one command that decides "done": typecheck, lint, tests. Stops at the first failure.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+npm run --silent typecheck
+npm run --silent lint
+npm test --silent

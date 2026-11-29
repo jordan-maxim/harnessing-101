@@ -1,0 +1,31 @@
+---
+id: PU-2
+title: Recoger el escudo al entrar en la casilla
+status: pending
+assignee:
+  - '@worker-motor'
+created_date: '2026-11-29T02:34:15Z'
+labels:
+  - engine
+dependencies: []
+ordinal: 2000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Toca: src/engine/powerups.ts, src/engine/step.ts. No toca: contract, fire.ts, render, audio, play. Un tanque vivo sin escudo que termina su movimiento en la casilla lo recoge: shield = true, se quita del mapa, emite PowerUpCollected. Con escudo pasa por encima sin evento.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Criterio 2: tanque sin escudo entra => lo recoge y se emite PowerUpCollected (test)
+- [ ] #2 Criterio 4: un tanque destruido nunca recoge (test)
+- [ ] #3 Criterio 6: dos tanques que llegan a la vez => ninguno entra, nadie recoge (test)
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 scripts/check en verde
+- [ ] #2 Tests en src/engine/powerups.test.ts
+<!-- DOD:END -->

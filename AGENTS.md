@@ -8,7 +8,7 @@ Bot Arena: juego 3D de tanques, 1 jugador contra 3 bots, para demos en vivo con 
 
 ## Comandos
 - Instalar y correr: `npm install` · `npm run dev`
-- Verificar (un cambio no está terminado sin esto): `npm run typecheck && npm run lint && npm test`
+- Verificar (un cambio no está terminado sin esto): `scripts/check`. Partidas headless: `scripts/simulate`.
 
 ## Convenciones
 - `y` crece hacia abajo (norte = `y - 1`). En estado y eventos, `turn` = índice de tick.

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Plays seeds 1..100 headless on arena-30 with power-ups on. Fails on any exception,
+# or if a destroyed tank ever emits PowerUpCollected.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+exec node scripts/simulate.mjs "$@"

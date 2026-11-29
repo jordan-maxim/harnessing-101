@@ -43,9 +43,12 @@ _Se completa durante la implementación: cuánto dura el escudo, cada cuánto ap
 - **Encendido y apagado** _(decisión humana)_: es una opción de `createState`/`runMatch` y viene
   **apagada por defecto**, así que las partidas headless y el golden de la seed 7 no cambian. El juego
   en el navegador la enciende.
+  Forma _(decisión de implementación, para que todas las piezas coincidan)_:
+  `createState(map, botNames, options?: { powerUps?: boolean })`,
+  `runMatch(bots, seed, tickLimit, map?, options?)` y `createSession(bots, humanIndex, seed, map?, options?)`.
 - **Aparición** _(decisión humana)_: aparece 1 escudo cada N ticks, solo si no hay ninguno en el mapa
   (máximo 1 a la vez). Es determinista con su propio `fork('powerup')`. N es una constante del motor.
-  TODO (humano): valor de N (se sugirió 25 ticks ≈ 5.5 s).
+  Se usa N = 25 ticks (≈ 5.5 s), el valor sugerido. TODO (humano): ajustarlo jugando.
 - **Casilla libre** _(decisión humana)_: cualquier casilla dentro de la grilla que no sea muro, ni la
   casilla de un tanque vivo, ni la de otro power-up. Los tanques destruidos no bloquean.
 - **Sin acumulación** _(decisión humana)_: un tanque que ya tiene escudo pasa por encima sin recogerlo y
@@ -61,4 +64,4 @@ _Se completa durante la implementación: cuánto dura el escudo, cada cuánto ap
 
 ## Preguntas abiertas
 Las hizo el agente en el Paso 2 y el artículo no las responde.
-- Todas respondidas (ver Decisiones). Solo queda el valor de N.
+- Todas respondidas (ver Decisiones). Solo queda ajustar N jugando.

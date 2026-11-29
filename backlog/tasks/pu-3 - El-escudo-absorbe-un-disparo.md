@@ -1,0 +1,30 @@
+---
+id: PU-3
+title: El escudo absorbe un disparo
+status: pending
+assignee:
+  - '@worker-motor'
+created_date: '2026-11-29T02:34:16Z'
+labels:
+  - engine
+dependencies: []
+ordinal: 3000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Toca: src/engine/fire.ts (+ fire.test.ts). No toca: contract, render, audio, play. Tanque con escudo alcanzado: no pierde vida, shield = false, el proyectil se consume, emite solo ShieldAbsorbed (sin TankHit). Dos disparos el mismo tick: en orden de creación, el primero se absorbe y el segundo daña.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Criterio 3: con escudo, un impacto no quita vida, quita el escudo y emite ShieldAbsorbed sin TankHit (test)
+- [ ] #2 Desempate: dos disparos el mismo tick => ShieldAbsorbed y luego TankHit (test)
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 scripts/check en verde
+- [ ] #2 Tests en src/engine/fire.test.ts
+<!-- DOD:END -->

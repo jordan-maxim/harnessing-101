@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Brake for every agent and vendor: no commit touching code, and no task moved to
+# in_review/testing/done, unless scripts/check is green.
+set -euo pipefail
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+needs_check=false
+if grep -qE '^(src|bots)/' <<<"$staged"; then needs_check=true; fi
+while IFS= read -r file; do
+  [[ "$file" == backlog/tasks/* ]] || continue
+  if git show ":$file" | grep -qE '^status: *"?(in_review|testing|done)"?\s*$'; then needs_check=true; fi
+done <<<"$staged"
+if $needs_check && ! scripts/check; then
+  echo "pre-commit: scripts/check falló; arregla antes de commitear" >&2
+  exit 1
+fi
