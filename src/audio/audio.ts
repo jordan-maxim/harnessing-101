@@ -107,6 +107,22 @@ export function createAudio(): Audio {
         tone(ctx, { type: 'sine', from: 110, to: 28, length: 0.9, volume: 0.7 * v });
         burst(ctx, { from: 1800, to: 70, length: 0.9, volume: 0.7 * v });
         break;
+      case 'powerup-spawn': {
+        const c = audioConfig.powerUp.spawn;
+        tone(ctx, { type: c.type, from: c.fromHz, to: c.toHz, length: c.length, volume: c.volume * v });
+        break;
+      }
+      case 'powerup-collect': {
+        const c = audioConfig.powerUp.collect;
+        c.notes.forEach((hz, i) => tone(ctx, { type: c.type, from: hz, start: i * c.noteGap, length: c.length, volume: c.volume * v }));
+        break;
+      }
+      case 'shield': {
+        const c = audioConfig.powerUp.shield;
+        tone(ctx, { type: c.type, from: c.fromHz, to: c.toHz, length: c.length, volume: c.volume * v });
+        burst(ctx, { from: c.noiseHz, to: 800, length: c.length, volume: c.noiseVolume * v });
+        break;
+      }
       case 'win':
         [0, 4, 7, 12].forEach((semitones, i) =>
           tone(ctx, { type: 'triangle', from: noteFrequency(3 + semitones), start: i * 0.14, length: 0.5, volume: 0.3 }),
