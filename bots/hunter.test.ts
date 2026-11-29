@@ -10,8 +10,8 @@ const view = (facing: BotView['self']['facing'], enemyX: number, walls: BotView[
   height: 10,
   walls,
   projectiles: [],
-  self: { id: 'a', botName: 'hunter', position: { x: 2, y: 5 }, facing, hp: 3 },
-  others: [{ id: 'b', botName: 'x', position: { x: enemyX, y: 5 }, facing: 'N', hp: 3 }],
+  self: { id: 'a', botName: 'hunter', position: { x: 2, y: 5 }, facing, hp: 3, shield: false },
+  others: [{ id: 'b', botName: 'x', position: { x: enemyX, y: 5 }, facing: 'N', hp: 3, shield: false }],
 });
 
 const actions = (v: BotView) => Array.from({ length: 60 }, (_, i) => hunter.act(v, createRng(i)).type);
@@ -34,8 +34,8 @@ describe('hunter', () => {
     const stuck: BotView = {
       ...view('S', 2),
       walls: [{ x: 2, y: 6 }, { x: 3, y: 6 }, { x: 1, y: 6 }],
-      self: { id: 'a', botName: 'hunter', position: { x: 2, y: 5 }, facing: 'S', hp: 3 },
-      others: [{ id: 'b', botName: 'x', position: { x: 2, y: 9 }, facing: 'N', hp: 3 }],
+      self: { id: 'a', botName: 'hunter', position: { x: 2, y: 5 }, facing: 'S', hp: 3, shield: false },
+      others: [{ id: 'b', botName: 'x', position: { x: 2, y: 9 }, facing: 'N', hp: 3, shield: false }],
     };
     const picked = actions(stuck);
     expect(picked).toContain('turn'); // it has to leave the column

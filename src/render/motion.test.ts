@@ -9,6 +9,7 @@ const tank = (x: number, y: number, facing: Tank['facing']): Tank => ({
   position: { x, y },
   facing,
   hp: 3,
+  shield: false,
 });
 
 describe('tankPose', () => {

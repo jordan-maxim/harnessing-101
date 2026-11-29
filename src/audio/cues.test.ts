@@ -9,6 +9,7 @@ const tank = (id: string, x: number, y: number): Tank => ({
   position: { x, y },
   facing: 'E',
   hp: 3,
+  shield: false,
 });
 const tanks = [tank('me', 0, 0), tank('near', 2, 0), tank('far', 29, 29)];
 

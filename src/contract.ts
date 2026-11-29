@@ -20,6 +20,8 @@ export interface Tank {
   position: Position;
   facing: Facing;
   hp: number;
+  /** Absorbs the next hit instead of losing HP. At most one per tank. See specs/powerups.md. */
+  shield: boolean;
 }
 
 export type Action =
@@ -45,6 +47,15 @@ export interface Projectile {
   facing: Facing;
 }
 
+export type PowerUpKind = 'shield';
+
+/** A power-up lying on a free cell, waiting to be collected. See specs/powerups.md. */
+export interface PowerUp {
+  id: string;
+  kind: PowerUpKind;
+  position: Position;
+}
+
 export interface Spawn {
   position: Position;
   facing: Facing;
@@ -66,6 +77,7 @@ export interface GameState {
   /** Tanks with `hp <= 0` are destroyed: they stay in the list but no longer act or block. */
   tanks: Tank[];
   projectiles: Projectile[];
+  powerUps: PowerUp[];
   nextProjectileId: number;
   over: boolean;
 }
@@ -101,6 +113,9 @@ export type GameEvent =
   | { type: 'ProjectileExpired'; turn: number; projectileId: string; reason: 'wall' | 'bounds'; target: Position }
   | { type: 'TankHit'; turn: number; tankId: string; shooterId: string; projectileId: string; hp: number }
   | { type: 'TankDestroyed'; turn: number; tankId: string }
+  | { type: 'PowerUpSpawned'; turn: number; powerUpId: string; kind: PowerUpKind; position: Position }
+  | { type: 'PowerUpCollected'; turn: number; powerUpId: string; kind: PowerUpKind; tankId: string; position: Position }
+  | { type: 'ShieldAbsorbed'; turn: number; tankId: string; shooterId: string; projectileId: string }
   | { type: 'BotErrored'; turn: number; tankId: string; message: string }
   | { type: 'TurnEnded'; turn: number }
   | { type: 'GameEnded'; turn: number; winnerId: string | null; reason: GameEndReason };

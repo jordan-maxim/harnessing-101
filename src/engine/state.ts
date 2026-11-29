@@ -21,6 +21,7 @@ export function createState(map: GameMap, botNames: string[]): GameState {
     map,
     over: false,
     projectiles: [],
+    powerUps: [],
     nextProjectileId: 0,
     tanks: botNames.map((botName, index) => {
       const spawn = map.spawns[index];
@@ -31,6 +32,7 @@ export function createState(map: GameMap, botNames: string[]): GameState {
         position: { ...spawn.position },
         facing: spawn.facing,
         hp: STARTING_HP,
+        shield: false,
       };
     }),
   };
