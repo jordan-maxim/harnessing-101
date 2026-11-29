@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Action, GameState, Projectile } from '../contract';
+import type { Action, GameEvent, GameState, Projectile } from '../contract';
 import { step } from './step';
 import { makeMap, makeState, makeTank } from './test-utils';
 
@@ -113,5 +113,43 @@ describe('destruction', () => {
     const reversed = step(makeState([...tanks].reverse()), actions);
     expect(reversed.events).toEqual(forward.events);
     expect(reversed.state.projectiles).toEqual(forward.state.projectiles);
+  });
+});
+
+// specs/powerups.md, criterion 3 and the tie-break decision.
+describe('shield', () => {
+  const shielded = (id: string, x: number, y: number) => ({ ...makeTank(id, x, y), shield: true });
+  const hits = (events: GameEvent[]) => events.filter((e) => e.type === 'ShieldAbsorbed' || e.type === 'TankHit');
+
+  it('absorbs a hit: no HP lost, shield gone, only ShieldAbsorbed', () => {
+    const state = withShots(makeState([makeTank('a', 0, 0), shielded('b', 6, 5)]), shot('proj-0', 'a', 5, 5, 'E'));
+    const { state: next, events } = step(state, {});
+    expect(next.tanks[1]).toMatchObject({ hp: 3, shield: false });
+    expect(next.projectiles).toEqual([]);
+    expect(hits(events)).toEqual([{ type: 'ShieldAbsorbed', turn: 0, tankId: 'b', shooterId: 'a', projectileId: 'proj-0' }]);
+  });
+
+  it('two hits in one tick: the first by creation order is absorbed, the second does damage', () => {
+    // proj-0 is already in flight from the west; c fires proj-1 point-blank from the east.
+    const state = withShots(
+      makeState([makeTank('a', 0, 0), shielded('b', 6, 5), makeTank('c', 7, 5, 'W')]),
+      shot('proj-0', 'a', 4, 5, 'E'),
+    );
+    const { state: next, events } = step(state, { c: fire });
+    expect(next.tanks[1]).toMatchObject({ hp: 2, shield: false });
+    expect(hits(events)).toEqual([
+      { type: 'ShieldAbsorbed', turn: 0, tankId: 'b', shooterId: 'a', projectileId: 'proj-0' },
+      { type: 'TankHit', turn: 0, tankId: 'b', shooterId: 'c', projectileId: 'proj-1', hp: 2 },
+    ]);
+  });
+
+  it('a shield picked up this tick already protects', () => {
+    const state: GameState = {
+      ...withShots(makeState([makeTank('a', 0, 0), makeTank('b', 6, 6, 'N')]), shot('proj-0', 'a', 4, 5, 'E')),
+      powerUps: [{ id: 'pu-0', kind: 'shield', position: { x: 6, y: 5 } }],
+    };
+    const { state: next, events } = step(state, { b: { type: 'move' } });
+    expect(next.tanks[1]).toMatchObject({ hp: 3, shield: false });
+    expect(hits(events).map((e) => e.type)).toEqual(['ShieldAbsorbed']);
   });
 });

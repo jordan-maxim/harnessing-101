@@ -5,6 +5,7 @@ import { FORWARD, samePosition } from './move';
  * Rule: `fire` launches a projectile that flies straight, `PROJECTILE_SPEED` cells per
  * tick. It disappears on a wall or the grid edge, and deals `DAMAGE` to the first tank
  * it reaches. A tank can have only one projectile in flight. A tank at 0 HP is destroyed.
+ * A shielded tank loses its shield instead of HP, and only `ShieldAbsorbed` is emitted.
  */
 
 export const PROJECTILE_SPEED = 2;
@@ -17,6 +18,8 @@ export interface FireContext {
   targets: Tank[];
   /** Running HP per tank, shared by all projectiles of the tick so hits add up. */
   hp: Map<string, number>;
+  /** Tanks whose shield was used up this tick, shared like `hp` so a second hit does damage. */
+  shieldsUsed: Set<string>;
   events: GameEvent[];
 }
 
@@ -61,6 +64,17 @@ function expire(projectile: Projectile, reason: 'wall' | 'bounds', target: Posit
 }
 
 function hit(projectile: Projectile, victim: Tank, ctx: FireContext): null {
+  if (victim.shield && !ctx.shieldsUsed.has(victim.id)) {
+    ctx.shieldsUsed.add(victim.id);
+    ctx.events.push({
+      type: 'ShieldAbsorbed',
+      turn: ctx.turn,
+      tankId: victim.id,
+      shooterId: projectile.ownerId,
+      projectileId: projectile.id,
+    });
+    return null;
+  }
   const before = ctx.hp.get(victim.id) ?? victim.hp;
   const hp = Math.max(before - DAMAGE, 0);
   ctx.hp.set(victim.id, hp);

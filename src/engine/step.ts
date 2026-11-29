@@ -99,7 +99,8 @@ export function step(
 
   // Projectiles already in flight advance, all against the same tank positions.
   const hp = new Map<string, number>();
-  const context = (targets: Tank[]): FireContext => ({ map: state.map, turn, targets, hp, events });
+  const shieldsUsed = new Set<string>();
+  const context = (targets: Tank[]): FireContext => ({ map: state.map, turn, targets, hp, shieldsUsed, events });
   const flying: Projectile[] = [];
   const inFlightTargets = moved.filter((tank) => tank.hp > 0);
   for (const projectile of state.projectiles) {
@@ -131,7 +132,11 @@ export function step(
     if (still) flying.push(still);
   }
 
-  const tanks = moved.map((tank) => ({ ...tank, hp: hp.get(tank.id) ?? tank.hp }));
+  const tanks = moved.map((tank) => ({
+    ...tank,
+    hp: hp.get(tank.id) ?? tank.hp,
+    shield: tank.shield && !shieldsUsed.has(tank.id),
+  }));
 
   if (powerUpRng) {
     const spawned = spawnPowerUp(state.map, turn, tanks, powerUps, powerUpRng);
