@@ -1,8 +1,9 @@
-import type { Action, GameEvent, GameState, Projectile, Tank } from '../contract';
+import type { Action, GameEvent, GameState, Projectile, Rng, Tank } from '../contract';
 import { checkEnd } from './ending';
 import { findTankCollisions, type Trajectory } from './collisions';
 import { canFire, fly, PROJECTILE_SPEED, type FireContext } from './fire';
 import { planMove, type MovePlan } from './move';
+import { collectPowerUp, spawnPowerUp } from './powerups';
 import { turnFacing } from './turn';
 
 /**
@@ -10,10 +11,11 @@ import { turnFacing } from './turn';
  * resolve at once, so nothing below may depend on the order of `state.tanks`.
  *
  *   1. Each living tank turns, waits, fires, or plans a move against the terrain.
- *   2. Moves are checked against each other (`collisions.ts`).
+ *   2. Moves are checked against each other (`collisions.ts`); a tank that moves may collect a power-up.
  *   3. Projectiles already in flight advance and hit things (`fire.ts`).
  *   4. New projectiles are launched.
- *   5. Events are emitted sorted by tank id, then `TurnEnded`, then maybe `GameEnded`.
+ *   5. Maybe a power-up spawns (`powerups.ts`), only when `powerUpRng` is given.
+ *   6. Events are emitted sorted by tank id, then `TurnEnded`, then maybe `GameEnded`.
  */
 
 export interface StepResult {
@@ -33,11 +35,13 @@ interface Intent {
  * Pure: never mutates `state`.
  * `actions` is keyed by tank id (a missing entry means `wait`).
  * `errors` is keyed by tank id for bots that threw or returned garbage; those tanks wait.
+ * `powerUpRng` is the match's `fork('powerup')`; leaving it out turns power-up spawning off.
  */
 export function step(
   state: GameState,
   actions: Record<string, Action>,
   errors: Record<string, string> = {},
+  powerUpRng?: Rng,
 ): StepResult {
   if (state.over) throw new Error('Cannot step a finished game');
 
@@ -62,6 +66,7 @@ export function step(
 
   const next = new Map<string, Tank>();
   const shooterIds: string[] = [];
+  let powerUps = state.powerUps;
   for (const { tank, error, action, plan } of intents) {
     let updated = tank;
 
@@ -79,8 +84,12 @@ export function step(
       if (blockedByTanks.has(tank.id)) {
         events.push({ type: 'TankBlocked', turn, tankId: tank.id, reason: 'tank', target: plan.to });
       } else {
-        updated = { ...tank, position: { ...plan.to } };
         events.push({ type: 'TankMoved', turn, tankId: tank.id, from: plan.from, to: plan.to });
+        // Collisions let at most one tank into a cell, so this never depends on tank order.
+        const collected = collectPowerUp({ ...tank, position: { ...plan.to } }, powerUps, turn);
+        updated = collected.tank;
+        powerUps = collected.powerUps;
+        if (collected.event) events.push(collected.event);
       }
     }
     next.set(tank.id, updated);
@@ -90,7 +99,8 @@ export function step(
 
   // Projectiles already in flight advance, all against the same tank positions.
   const hp = new Map<string, number>();
-  const context = (targets: Tank[]): FireContext => ({ map: state.map, turn, targets, hp, events });
+  const shieldsUsed = new Set<string>();
+  const context = (targets: Tank[]): FireContext => ({ map: state.map, turn, targets, hp, shieldsUsed, events });
   const flying: Projectile[] = [];
   const inFlightTargets = moved.filter((tank) => tank.hp > 0);
   for (const projectile of state.projectiles) {
@@ -122,14 +132,24 @@ export function step(
     if (still) flying.push(still);
   }
 
-  const tanks = moved.map((tank) => ({ ...tank, hp: hp.get(tank.id) ?? tank.hp }));
+  const tanks = moved.map((tank) => ({
+    ...tank,
+    hp: hp.get(tank.id) ?? tank.hp,
+    shield: tank.shield && !shieldsUsed.has(tank.id),
+  }));
+
+  if (powerUpRng) {
+    const spawned = spawnPowerUp(state.map, turn, tanks, powerUps, powerUpRng);
+    powerUps = spawned.powerUps;
+    if (spawned.event) events.push(spawned.event);
+  }
   events.push({ type: 'TurnEnded', turn });
 
   const outcome = checkEnd(tanks);
   if (outcome) events.push({ type: 'GameEnded', turn, ...outcome });
 
   return {
-    state: { ...state, turn: turn + 1, tanks, projectiles: flying, nextProjectileId, over: outcome !== null },
+    state: { ...state, turn: turn + 1, tanks, projectiles: flying, powerUps, nextProjectileId, over: outcome !== null },
     events,
   };
 }

@@ -24,11 +24,13 @@ export function createSession(
   humanIndex: number,
   seed: number,
   map: GameMap = maps[DEFAULT_MAP] as GameMap,
+  options: { powerUps?: boolean } = {},
 ): Session {
   const human = bots[humanIndex];
   if (!human) throw new Error(`No bot at index ${humanIndex}`);
 
   const rootRng = createRng(seed);
+  const powerUpRng = options.powerUps ? rootRng.fork('powerup') : undefined;
   const session: Session = {
     state: createState(map, bots.map((bot) => bot.name)),
     humanId: `tank-${humanIndex}`,
@@ -52,7 +54,7 @@ export function createSession(
         if (decision.error !== undefined) errors[tank.id] = decision.error;
       });
 
-      const result = step(session.state, actions, errors);
+      const result = step(session.state, actions, errors, powerUpRng);
       session.state = result.state;
       session.events = result.events;
     },

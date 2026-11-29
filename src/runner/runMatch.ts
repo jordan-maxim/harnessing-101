@@ -36,14 +36,23 @@ function defaultMap(): GameMap {
  * The game itself has no time limit (the last tank standing wins). `tickLimit` only
  * protects headless runs from bots that never finish: if it is reached, the replay
  * simply stops, with no `GameEnded` event.
+ *
+ * Power-ups are off unless `options.powerUps` is true (specs/powerups.md).
  */
-export function runMatch(bots: Bot[], seed: number, tickLimit: number, map: GameMap = defaultMap()): Replay {
+export function runMatch(
+  bots: Bot[],
+  seed: number,
+  tickLimit: number,
+  map: GameMap = defaultMap(),
+  options: { powerUps?: boolean } = {},
+): Replay {
   let state = createState(
     map,
     bots.map((bot) => bot.name),
   );
   const rootRng = createRng(seed);
   const rngs = state.tanks.map((tank) => rootRng.fork(`bot:${tank.id}`));
+  const powerUpRng = options.powerUps ? rootRng.fork('powerup') : undefined;
   const events: GameEvent[] = [];
 
   while (!state.over && state.turn < tickLimit) {
@@ -60,7 +69,7 @@ export function runMatch(bots: Bot[], seed: number, tickLimit: number, map: Game
       if (decision.error !== undefined) errors[tank.id] = decision.error;
     });
 
-    const result = step(state, actions, errors);
+    const result = step(state, actions, errors, powerUpRng);
     state = result.state;
     events.push(...result.events);
   }

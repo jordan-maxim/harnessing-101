@@ -44,8 +44,8 @@ _Se completa durante la implementación: cuánto dura el escudo, cada cuánto ap
   **apagada por defecto**, así que las partidas headless y el golden de la seed 7 no cambian. El juego
   en el navegador la enciende.
   Forma _(decisión de implementación, para que todas las piezas coincidan)_:
-  `createState(map, botNames, options?: { powerUps?: boolean })`,
-  `runMatch(bots, seed, tickLimit, map?, options?)` y `createSession(bots, humanIndex, seed, map?, options?)`.
+  `runMatch(bots, seed, tickLimit, map?, options?)` y `createSession(bots, humanIndex, seed, map?, options?)`,
+  con `options?: { powerUps?: boolean }`. `createState` no cambia (ver la decisión del worker más abajo).
 - **Aparición** _(decisión humana)_: aparece 1 escudo cada N ticks, solo si no hay ninguno en el mapa
   (máximo 1 a la vez). Es determinista con su propio `fork('powerup')`. N es una constante del motor.
   Se usa N = 25 ticks (≈ 5.5 s), el valor sugerido. TODO (humano): ajustarlo jugando.
@@ -61,6 +61,19 @@ _Se completa durante la implementación: cuánto dura el escudo, cada cuánto ap
   itera `step.ts`. El primero se absorbe (`ShieldAbsorbed`) y el segundo hace daño (`TankHit`).
 - **Golden** _(decisión humana)_: el test de la seed 7 compara solo `events` de
   `src/runner/golden/seed-7.json` (lineup `hunter,hunter,hunter,wanderer`, `arena-30`).
+
+- **Dónde vive el encendido** _(decisión de implementación, @worker-motor)_: `GameState` está congelado y
+  no tiene campo para la opción, así que `createState` no la recibe (no tendría dónde guardarla). La
+  llevan `runMatch`/`createSession`, que pasan `rng.fork('powerup')` como 4.º argumento de
+  `step(state, actions, errors, powerUpRng?)`; sin ese argumento no aparece nada.
+- **Cuándo y dónde aparece** _(decisión de implementación, @worker-motor)_: al final de los ticks con
+  `(turn + 1) % 25 === 0` (el primero en `turn` 24), después de movimientos e impactos, así que un
+  tanque destruido en ese tick ya no bloquea. Se sortea entre las casillas libres en orden fila a fila
+  con `fork('powerup').fork('tick:<turn>')`, para que `step()` siga pura. Id: `pu-<turn>`. El evento
+  va justo antes de `TurnEnded`. Si no hay casilla libre, ese tick no aparece.
+- **Recoger solo al entrar** _(decisión de implementación, @worker-motor)_: se recoge al terminar un
+  `TankMoved` en la casilla, y `PowerUpCollected` va justo después de ese `TankMoved`. Un tanque que ya
+  está parado sobre un power-up (pasó con escudo y luego lo perdió) no lo recoge hasta volver a entrar.
 
 ## Preguntas abiertas
 Las hizo el agente en el Paso 2 y el artículo no las responde.

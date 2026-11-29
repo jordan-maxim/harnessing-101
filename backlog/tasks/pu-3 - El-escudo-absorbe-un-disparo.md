@@ -1,10 +1,11 @@
 ---
 id: PU-3
 title: El escudo absorbe un disparo
-status: pending
+status: done
 assignee:
   - '@worker-motor'
 created_date: '2026-11-29T02:34:16Z'
+updated_date: '2026-11-29T02:41:23Z'
 labels:
   - engine
 dependencies: []
@@ -19,12 +20,18 @@ Toca: src/engine/fire.ts (+ fire.test.ts). No toca: contract, render, audio, pla
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Criterio 3: con escudo, un impacto no quita vida, quita el escudo y emite ShieldAbsorbed sin TankHit (test)
-- [ ] #2 Desempate: dos disparos el mismo tick => ShieldAbsorbed y luego TankHit (test)
+- [x] #1 Criterio 3: con escudo, un impacto no quita vida, quita el escudo y emite ShieldAbsorbed sin TankHit (test)
+- [x] #2 Desempate: dos disparos el mismo tick => ShieldAbsorbed y luego TankHit (test)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 scripts/check en verde
-- [ ] #2 Tests en src/engine/fire.test.ts
+- [x] #1 scripts/check en verde
+- [x] #2 Tests en src/engine/fire.test.ts
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+game-tester: scripts/check y scripts/simulate en verde.
+<!-- SECTION:NOTES:END -->

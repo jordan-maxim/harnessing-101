@@ -1,10 +1,11 @@
 ---
 id: PU-1
 title: Opción powerUps y aparición determinista del escudo
-status: pending
+status: done
 assignee:
   - '@worker-motor'
 created_date: '2026-11-29T02:34:14Z'
+updated_date: '2026-11-29T02:41:23Z'
 labels:
   - engine
 dependencies: []
@@ -19,12 +20,18 @@ Toca: src/engine/powerups.ts (nuevo), src/engine/state.ts, src/engine/step.ts, s
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Criterio 1: misma seed => mismas casillas y ticks de aparición, siempre en casilla libre (test)
-- [ ] #2 Criterio 5: con la opción apagada (default) el golden de la seed 7 sigue pasando
+- [x] #1 Criterio 1: misma seed => mismas casillas y ticks de aparición, siempre en casilla libre (test)
+- [x] #2 Criterio 5: con la opción apagada (default) el golden de la seed 7 sigue pasando
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 scripts/check en verde
-- [ ] #2 Test del criterio en src/engine/powerups.test.ts
+- [x] #1 scripts/check en verde
+- [x] #2 Test del criterio en src/engine/powerups.test.ts
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+game-tester: scripts/check y scripts/simulate en verde.
+<!-- SECTION:NOTES:END -->
