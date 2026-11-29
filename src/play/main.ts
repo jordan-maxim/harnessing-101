@@ -49,7 +49,7 @@ const status = document.getElementById('status') as HTMLDivElement;
 const hud = document.getElementById('hud') as HTMLDivElement;
 const banner = document.getElementById('banner') as HTMLDivElement;
 
-let session: Session = createSession(lineup, youIndex, seed, map);
+let session: Session = createSession(lineup, youIndex, seed, map, { powerUps: true });
 const arena = createArena3D(canvas, session.state.map, youIndex);
 
 const audio = createAudio();
@@ -118,7 +118,7 @@ function finished(): boolean {
 }
 
 function restart(): void {
-  session = createSession(lineup, youIndex, seed, map);
+  session = createSession(lineup, youIndex, seed, map, { powerUps: true });
   previous = undefined;
   taps.length = 0;
   show();

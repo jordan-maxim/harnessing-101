@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { hunter } from '../../bots/hunter';
 import { createSession } from './session';
@@ -37,5 +38,25 @@ describe('createSession', () => {
     const turn = s.state.turn;
     s.play({ type: 'move' });
     expect(s.state.turn).toBe(turn);
+  });
+});
+
+describe('createSession power-ups option', () => {
+  const spawned = (powerUps: boolean) => {
+    const s = createSession([hunter, hunter], 0, 3, undefined, { powerUps });
+    for (let i = 0; i < 60 && !s.state.over; i++) s.play({ type: 'wait' });
+    return s.state.powerUps.length;
+  };
+
+  it('spawns power-ups only when the option is on', () => {
+    expect(spawned(true)).toBeGreaterThan(0);
+    expect(spawned(false)).toBe(0);
+  });
+
+  it('the browser turns power-ups on', () => {
+    const main = readFileSync(new URL('./main.ts', import.meta.url), 'utf8');
+    const calls = main.match(/createSession\([^)]*\)/g) ?? [];
+    expect(calls.length).toBeGreaterThan(0);
+    for (const call of calls) expect(call).toContain('{ powerUps: true }');
   });
 });
