@@ -1,8 +1,9 @@
-import type { Action, GameEvent, GameState, Projectile, Tank } from '../contract';
+import type { Action, GameEvent, GameState, Projectile, Rng, Tank } from '../contract';
 import { checkEnd } from './ending';
 import { findTankCollisions, type Trajectory } from './collisions';
 import { canFire, fly, PROJECTILE_SPEED, type FireContext } from './fire';
 import { planMove, type MovePlan } from './move';
+import { spawnPowerUp } from './powerups';
 import { turnFacing } from './turn';
 
 /**
@@ -13,7 +14,8 @@ import { turnFacing } from './turn';
  *   2. Moves are checked against each other (`collisions.ts`).
  *   3. Projectiles already in flight advance and hit things (`fire.ts`).
  *   4. New projectiles are launched.
- *   5. Events are emitted sorted by tank id, then `TurnEnded`, then maybe `GameEnded`.
+ *   5. Maybe a power-up spawns (`powerups.ts`), only when `powerUpRng` is given.
+ *   6. Events are emitted sorted by tank id, then `TurnEnded`, then maybe `GameEnded`.
  */
 
 export interface StepResult {
@@ -33,11 +35,13 @@ interface Intent {
  * Pure: never mutates `state`.
  * `actions` is keyed by tank id (a missing entry means `wait`).
  * `errors` is keyed by tank id for bots that threw or returned garbage; those tanks wait.
+ * `powerUpRng` is the match's `fork('powerup')`; leaving it out turns power-up spawning off.
  */
 export function step(
   state: GameState,
   actions: Record<string, Action>,
   errors: Record<string, string> = {},
+  powerUpRng?: Rng,
 ): StepResult {
   if (state.over) throw new Error('Cannot step a finished game');
 
@@ -123,13 +127,20 @@ export function step(
   }
 
   const tanks = moved.map((tank) => ({ ...tank, hp: hp.get(tank.id) ?? tank.hp }));
+
+  let powerUps = state.powerUps;
+  if (powerUpRng) {
+    const spawned = spawnPowerUp(state.map, turn, tanks, powerUps, powerUpRng);
+    powerUps = spawned.powerUps;
+    if (spawned.event) events.push(spawned.event);
+  }
   events.push({ type: 'TurnEnded', turn });
 
   const outcome = checkEnd(tanks);
   if (outcome) events.push({ type: 'GameEnded', turn, ...outcome });
 
   return {
-    state: { ...state, turn: turn + 1, tanks, projectiles: flying, nextProjectileId, over: outcome !== null },
+    state: { ...state, turn: turn + 1, tanks, projectiles: flying, powerUps, nextProjectileId, over: outcome !== null },
     events,
   };
 }
