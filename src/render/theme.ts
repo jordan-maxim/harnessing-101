@@ -34,9 +34,9 @@ export const theme = {
   },
 
   /** Floor pickup: a tall, bobbing, spinning gem on a glowing disc, readable from far away. */
-  powerUp: { size: 0.55, hover: 0.7, bobAmplitude: 0.15, bobMs: 1400, spinMs: 2400, discRadius: 0.45, light: 2.5 },
+  powerUp: { size: 0.55, hover: 0.7, bobAmplitude: 0.15, bobMs: 1400, spinMs: 2400, discRadius: 0.45, discOpacity: 0.45, discLift: 0.03 },
   /** Bubble around a tank that holds a shield; it flares when it absorbs a shot. */
-  shield: { radius: 0.85, opacity: 0.32, pulseAmplitude: 0.06, pulseMs: 900, absorbOpacity: 0.9, absorbMs: 450 },
+  shield: { radius: 0.85, opacity: 0.32, pulseAmplitude: 0.06, pulseMs: 900, absorbOpacity: 0.9, absorbMs: 450, absorbScale: 0.4, lift: 0.1 },
 
   effects: {
     hitFlashMs: 260,

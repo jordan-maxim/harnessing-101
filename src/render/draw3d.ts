@@ -48,6 +48,13 @@ export function createArena3D(canvas: HTMLCanvasElement, map: GameMap, followInd
   const powerUpViews = new Map<string, THREE.Group>();
   const powerUpGeometry = new THREE.OctahedronGeometry(theme.powerUp.size / 2);
   const powerUpDisc = new THREE.CircleGeometry(theme.powerUp.discRadius, 24);
+  // Shared by every power-up mesh, so removing one disposes nothing.
+  const powerUpGemMaterial = new THREE.MeshBasicMaterial({ color: theme.colors.powerUp });
+  const powerUpDiscMaterial = new THREE.MeshBasicMaterial({
+    color: theme.colors.powerUp,
+    transparent: true,
+    opacity: theme.powerUp.discOpacity,
+  });
   const effects: Effect[] = [];
   const projectileGeometry = new THREE.SphereGeometry(theme.projectile.radius, 12, 12);
   const effectGeometry = new THREE.SphereGeometry(0.5, 16, 16);
@@ -118,7 +125,7 @@ export function createArena3D(canvas: HTMLCanvasElement, map: GameMap, followInd
       const flare = absorbed.has(tank.id) ? absorbFlash : 0;
       const pulse = theme.shield.pulseAmplitude * wave(now, theme.shield.pulseMs);
       view.shield.visible = tank.hp > 0 && (tank.shield || flare > 0);
-      view.shield.scale.setScalar(1 + pulse + flare * 0.4);
+      view.shield.scale.setScalar(1 + pulse + flare * theme.shield.absorbScale);
       (view.shield.material as THREE.MeshBasicMaterial).opacity =
         theme.shield.opacity + (theme.shield.absorbOpacity - theme.shield.opacity) * flare;
 
@@ -179,15 +186,11 @@ export function createArena3D(canvas: HTMLCanvasElement, map: GameMap, followInd
 
   function buildPowerUp(): THREE.Group {
     const group = new THREE.Group();
-    const color = theme.colors.powerUp;
-    group.add(new THREE.Mesh(powerUpGeometry, new THREE.MeshBasicMaterial({ color })));
-    const disc = new THREE.Mesh(
-      powerUpDisc,
-      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.45 }),
-    );
+    group.add(new THREE.Mesh(powerUpGeometry, powerUpGemMaterial));
+    const disc = new THREE.Mesh(powerUpDisc, powerUpDiscMaterial);
     disc.rotation.x = -Math.PI / 2;
-    disc.position.y = 0.03;
-    group.add(disc, new THREE.PointLight(color, theme.powerUp.light, 3).translateY(theme.powerUp.hover));
+    disc.position.y = theme.powerUp.discLift;
+    group.add(disc);
     return group;
   }
 
@@ -348,7 +351,7 @@ function buildTank(color: string): TankView {
     new THREE.SphereGeometry(theme.shield.radius, 20, 16),
     new THREE.MeshBasicMaterial({ color: theme.colors.shield, transparent: true, opacity: theme.shield.opacity, depthWrite: false }),
   );
-  shield.position.y = tank.bodyHeight / 2 + 0.1;
+  shield.position.y = tank.bodyHeight / 2 + theme.shield.lift;
   shield.visible = false;
   group.add(shield);
   return { group, materials: [bodyMaterial, turretMaterial], shield };
