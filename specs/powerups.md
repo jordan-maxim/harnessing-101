@@ -1,0 +1,64 @@
+# Spec: power-ups
+
+## Objetivo
+Los power-ups dan una ventaja temporal. El primero es un **escudo que absorbe un disparo**.
+
+## Criterios de aceptación
+Cada criterio se responde con sí o no.
+
+1. **Determinismo del spawn.** Dada la misma seed, cuando se juega la partida, entonces los power-ups
+   aparecen en las mismas casillas y en los mismos ticks, y siempre en casillas libres.
+2. **Recoger.** Dado un power-up en una casilla, cuando un tanque **sin escudo** entra en esa casilla,
+   entonces lo recoge y se emite `PowerUpCollected`. Un tanque con escudo no lo recoge (ver Decisiones).
+3. **El escudo absorbe.** Dado un tanque con escudo, cuando lo alcanza un disparo, entonces no pierde
+   vida, pierde el escudo y se emite `ShieldAbsorbed`.
+4. **Los destruidos no recogen.** Dado un tanque destruido, cuando un power-up está en su casilla,
+   entonces nunca lo recoge.
+5. **Sin regresión.** Dada la seed 7 con los power-ups apagados, cuando se juega la partida, entonces
+   el log de eventos es idéntico al de antes de esta feature.
+6. **Llegada simultánea.** Dados dos tanques que intentan entrar en el mismo tick a la casilla de un
+   power-up, cuando se resuelve el tick, entonces ninguno entra y nadie lo recoge. Lo resuelve la regla
+   de bloqueo que ya existe (`src/engine/collisions.ts`). _(Fuente: artículo, Módulo 4, Paso 2.)_
+
+## Contrato
+Eventos nuevos en `src/contract.ts`, todos con `type` y `turn` como los existentes _(decisión humana)_:
+- `PowerUpSpawned`: `{ turn, powerUpId, kind: 'shield', position }`
+- `PowerUpCollected`: `{ turn, powerUpId, kind, tankId, position }`
+- `ShieldAbsorbed`: `{ turn, tankId, shooterId, projectileId }`
+
+Tipos de estado _(decisión humana)_:
+- `GameState` gana `powerUps: PowerUp[]`.
+- `Tank` gana `shield: boolean`.
+- `BotView` no cambia: los bots todavía no ven los power-ups.
+
+## Fuera de alcance
+- Otros power-ups además del escudo.
+- Una UI para elegir qué power-ups están activos.
+
+## Decisiones
+_Se completa durante la implementación: cuánto dura el escudo, cada cuánto aparecen…_ _(Fuente: artículo.)_
+
+- **Impacto con escudo** _(decisión humana)_: se emite solo `ShieldAbsorbed`, sin `TankHit`, porque el
+  tanque no pierde vida. El render y el audio reaccionan a `ShieldAbsorbed`.
+- **Encendido y apagado** _(decisión humana)_: es una opción de `createState`/`runMatch` y viene
+  **apagada por defecto**, así que las partidas headless y el golden de la seed 7 no cambian. El juego
+  en el navegador la enciende.
+- **Aparición** _(decisión humana)_: aparece 1 escudo cada N ticks, solo si no hay ninguno en el mapa
+  (máximo 1 a la vez). Es determinista con su propio `fork('powerup')`. N es una constante del motor.
+  TODO (humano): valor de N (se sugirió 25 ticks ≈ 5.5 s).
+- **Casilla libre** _(decisión humana)_: cualquier casilla dentro de la grilla que no sea muro, ni la
+  casilla de un tanque vivo, ni la de otro power-up. Los tanques destruidos no bloquean.
+- **Sin acumulación** _(decisión humana)_: un tanque que ya tiene escudo pasa por encima sin recogerlo y
+  no se emite ningún evento. Cada tanque tiene como máximo 1 escudo.
+- **Duración** _(decisión humana)_: el escudo dura hasta absorber un disparo, y los power-ups del suelo
+  no expiran. La recolección ocurre con el movimiento, antes de que vuelen los proyectiles, así que un
+  escudo recogido protege en ese mismo tick (coincide con el orden de `step.ts`).
+- **Desempate** _(decisión humana)_: si dos proyectiles alcanzan en el mismo tick a un tanque con escudo,
+  se resuelven en orden de creación (`proj-0`, `proj-1`…; ojo, es orden numérico, no de string), como ya
+  itera `step.ts`. El primero se absorbe (`ShieldAbsorbed`) y el segundo hace daño (`TankHit`).
+- **Golden** _(decisión humana)_: el test de la seed 7 compara solo `events` de
+  `src/runner/golden/seed-7.json` (lineup `hunter,hunter,hunter,wanderer`, `arena-30`).
+
+## Preguntas abiertas
+Las hizo el agente en el Paso 2 y el artículo no las responde.
+- Todas respondidas (ver Decisiones). Solo queda el valor de N.
