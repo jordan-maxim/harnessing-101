@@ -40,3 +40,23 @@ export function spawnPowerUp(
     event: { type: 'PowerUpSpawned', turn, powerUpId: powerUp.id, kind: powerUp.kind, position: { ...position } },
   };
 }
+
+/**
+ * Rule: a living tank without a shield that ends its move on a power-up collects it.
+ * A shielded tank rolls over it: nothing happens and no event is emitted (no stacking).
+ * `step.ts` calls this only for tanks that actually moved, so blocked tanks never collect.
+ */
+export function collectPowerUp(
+  tank: Tank,
+  powerUps: PowerUp[],
+  turn: number,
+): { tank: Tank; powerUps: PowerUp[]; event: GameEvent | null } {
+  if (tank.shield || tank.hp <= 0) return { tank, powerUps, event: null };
+  const found = powerUps.find((p) => p.position.x === tank.position.x && p.position.y === tank.position.y);
+  if (!found) return { tank, powerUps, event: null };
+  return {
+    tank: { ...tank, shield: true },
+    powerUps: powerUps.filter((p) => p !== found),
+    event: { type: 'PowerUpCollected', turn, powerUpId: found.id, kind: found.kind, tankId: tank.id, position: { ...found.position } },
+  };
+}

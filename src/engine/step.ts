@@ -3,7 +3,7 @@ import { checkEnd } from './ending';
 import { findTankCollisions, type Trajectory } from './collisions';
 import { canFire, fly, PROJECTILE_SPEED, type FireContext } from './fire';
 import { planMove, type MovePlan } from './move';
-import { spawnPowerUp } from './powerups';
+import { collectPowerUp, spawnPowerUp } from './powerups';
 import { turnFacing } from './turn';
 
 /**
@@ -11,7 +11,7 @@ import { turnFacing } from './turn';
  * resolve at once, so nothing below may depend on the order of `state.tanks`.
  *
  *   1. Each living tank turns, waits, fires, or plans a move against the terrain.
- *   2. Moves are checked against each other (`collisions.ts`).
+ *   2. Moves are checked against each other (`collisions.ts`); a tank that moves may collect a power-up.
  *   3. Projectiles already in flight advance and hit things (`fire.ts`).
  *   4. New projectiles are launched.
  *   5. Maybe a power-up spawns (`powerups.ts`), only when `powerUpRng` is given.
@@ -66,6 +66,7 @@ export function step(
 
   const next = new Map<string, Tank>();
   const shooterIds: string[] = [];
+  let powerUps = state.powerUps;
   for (const { tank, error, action, plan } of intents) {
     let updated = tank;
 
@@ -83,8 +84,12 @@ export function step(
       if (blockedByTanks.has(tank.id)) {
         events.push({ type: 'TankBlocked', turn, tankId: tank.id, reason: 'tank', target: plan.to });
       } else {
-        updated = { ...tank, position: { ...plan.to } };
         events.push({ type: 'TankMoved', turn, tankId: tank.id, from: plan.from, to: plan.to });
+        // Collisions let at most one tank into a cell, so this never depends on tank order.
+        const collected = collectPowerUp({ ...tank, position: { ...plan.to } }, powerUps, turn);
+        updated = collected.tank;
+        powerUps = collected.powerUps;
+        if (collected.event) events.push(collected.event);
       }
     }
     next.set(tank.id, updated);
@@ -128,7 +133,6 @@ export function step(
 
   const tanks = moved.map((tank) => ({ ...tank, hp: hp.get(tank.id) ?? tank.hp }));
 
-  let powerUps = state.powerUps;
   if (powerUpRng) {
     const spawned = spawnPowerUp(state.map, turn, tanks, powerUps, powerUpRng);
     powerUps = spawned.powerUps;

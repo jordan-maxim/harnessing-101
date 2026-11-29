@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { hunter } from '../../bots/hunter';
 import { wanderer } from '../../bots/wanderer';
-import type { GameEvent } from '../contract';
+import type { Action, GameEvent, PowerUp } from '../contract';
 import { maps } from '../maps';
 import { createRng } from '../rng';
 import { runMatch } from '../runner/runMatch';
 import { SPAWN_INTERVAL, spawnPowerUp } from './powerups';
-import { makeMap, makeTank } from './test-utils';
+import { step } from './step';
+import { makeMap, makeState, makeTank } from './test-utils';
 
 const lineup = [hunter, hunter, hunter, wanderer];
 const spawns = (events: GameEvent[]) => events.filter((e) => e.type === 'PowerUpSpawned');
@@ -50,5 +51,53 @@ describe('power-up spawn', () => {
   it('spawns nothing when no cell is free', () => {
     const map = makeMap({ width: 1, height: 1 });
     expect(spawnPowerUp(map, SPAWN_INTERVAL - 1, [makeTank('a', 0, 0)], [], createRng(1)).event).toBeNull();
+  });
+});
+
+const move: Action = { type: 'move' };
+const shield = (x: number, y: number): PowerUp => ({ id: 'pu-0', kind: 'shield', position: { x, y } });
+const collected = (events: GameEvent[]) => events.filter((e) => e.type === 'PowerUpCollected');
+
+describe('power-up pickup', () => {
+  // Criterion 2.
+  it('a tank without a shield that enters the cell collects it', () => {
+    const state = { ...makeState([makeTank('a', 5, 5, 'N'), makeTank('b', 0, 0)]), powerUps: [shield(5, 4)] };
+    const { state: next, events } = step(state, { a: move });
+    expect(next.tanks[0]?.shield).toBe(true);
+    expect(next.powerUps).toEqual([]);
+    expect(collected(events)).toEqual([
+      { type: 'PowerUpCollected', turn: 0, powerUpId: 'pu-0', kind: 'shield', tankId: 'a', position: { x: 5, y: 4 } },
+    ]);
+  });
+
+  it('a shielded tank rolls over it with no event', () => {
+    const state = {
+      ...makeState([{ ...makeTank('a', 5, 5, 'N'), shield: true }, makeTank('b', 0, 0)]),
+      powerUps: [shield(5, 4)],
+    };
+    const { state: next, events } = step(state, { a: move });
+    expect(next.tanks[0]?.position).toEqual({ x: 5, y: 4 });
+    expect(next.powerUps).toEqual([shield(5, 4)]);
+    expect(collected(events)).toEqual([]);
+  });
+
+  // Criterion 4.
+  it('a destroyed tank never collects, even sitting on the cell or told to move', () => {
+    const dead = { ...makeTank('a', 5, 5, 'N'), hp: 0 };
+    const state = { ...makeState([dead, makeTank('b', 0, 0)]), powerUps: [shield(5, 5), { ...shield(5, 4), id: 'pu-1' }] };
+    const { state: next, events } = step(state, { a: move });
+    expect(next.tanks[0]?.shield).toBe(false);
+    expect(next.powerUps).toHaveLength(2);
+    expect(collected(events)).toEqual([]);
+  });
+
+  // Criterion 6.
+  it('two tanks entering the cell in the same tick: neither enters, nobody collects', () => {
+    const state = { ...makeState([makeTank('a', 4, 5, 'E'), makeTank('b', 6, 5, 'W')]), powerUps: [shield(5, 5)] };
+    const { state: next, events } = step(state, { a: move, b: move });
+    expect(next.tanks.map((t) => t.position)).toEqual([{ x: 4, y: 5 }, { x: 6, y: 5 }]);
+    expect(next.tanks.every((t) => !t.shield)).toBe(true);
+    expect(next.powerUps).toEqual([shield(5, 5)]);
+    expect(collected(events)).toEqual([]);
   });
 });

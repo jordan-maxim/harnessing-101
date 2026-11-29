@@ -71,6 +71,9 @@ _Se completa durante la implementación: cuánto dura el escudo, cada cuánto ap
   tanque destruido en ese tick ya no bloquea. Se sortea entre las casillas libres en orden fila a fila
   con `fork('powerup').fork('tick:<turn>')`, para que `step()` siga pura. Id: `pu-<turn>`. El evento
   va justo antes de `TurnEnded`. Si no hay casilla libre, ese tick no aparece.
+- **Recoger solo al entrar** _(decisión de implementación, @worker-motor)_: se recoge al terminar un
+  `TankMoved` en la casilla, y `PowerUpCollected` va justo después de ese `TankMoved`. Un tanque que ya
+  está parado sobre un power-up (pasó con escudo y luego lo perdió) no lo recoge hasta volver a entrar.
 
 ## Preguntas abiertas
 Las hizo el agente en el Paso 2 y el artículo no las responde.
