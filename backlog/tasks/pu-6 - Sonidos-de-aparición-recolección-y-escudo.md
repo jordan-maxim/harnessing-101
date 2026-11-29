@@ -1,11 +1,11 @@
 ---
 id: PU-6
 title: Sonidos de aparición, recolección y escudo
-status: in_review
+status: testing
 assignee:
   - '@worker-audio'
 created_date: '2026-11-29T02:34:18Z'
-updated_date: '2026-11-29T02:35:52Z'
+updated_date: '2026-11-29T02:36:44Z'
 labels:
   - audio
 dependencies: []
@@ -33,4 +33,6 @@ Toca: src/audio/cues.ts, src/audio/config.ts, src/audio/audio.ts (+ cues.test.ts
 
 <!-- SECTION:NOTES:BEGIN -->
 Humano: escuchar los 3 sonidos (powerup-spawn, powerup-collect, shield) en el navegador y ajustar audioConfig.powerUp. El escudo reemplaza el sonido de golpe (el motor no emite TankHit con escudo).
+
+Review OK: only task files changed, test covers 3 cues with distance volume and no hit cue on shield, numbers in config.ts, scripts/check green (112 tests).
 <!-- SECTION:NOTES:END -->
