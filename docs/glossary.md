@@ -15,7 +15,7 @@
 | **Projectile** | Disparo en vuelo: `id`, `ownerId`, `position`, `facing`. |
 | **Hit / Destroyed** | Un impacto resta 1 HP, y un tanque con 0 HP queda destruido (no actúa ni bloquea). |
 | **Blocked** | Un movimiento que no ocurre por `wall`, `bounds` o `tank`. |
-| **Step** | La función pura que resuelve un tick: `step(state, actions, errors)`. |
+| **Step** | La función pura que resuelve un tick: `step(state, actions, errors, powerUpRng?)`. |
 | **GameEvent** | Un registro de lo ocurrido en un tick (`TankMoved`, `TankHit`, `GameEnded`…). Es la única entrada del render y del audio. |
 | **Session** | Una partida en vivo en la que un tanque usa la acción del humano. |
 | **Match / runMatch** | Una partida headless completa que devuelve un `Replay`. |
@@ -23,6 +23,11 @@
 | **Frame** | Snapshot que dibuja el render: tanques, proyectiles, eventos y resultado. |
 | **Spawn** | La posición y orientación inicial. El tanque `i` usa `spawns[i]`. |
 | **Seed / Rng / fork** | La semilla de la partida. `fork(label)` crea un generador independiente por bot. |
-| **Cue** | Un sonido (`fire`, `hit`, `explosion`, `win`, `lose`) y su volumen, derivado de los eventos. |
+| **Power-up** | Objeto en el suelo (`PowerUp { id, kind, position }`, id `pu-<tick>`). Hoy solo existe `kind: 'shield'`. |
+| **Escudo / shield** | `Tank.shield`: absorbe el próximo impacto. Se gasta al absorber. Máximo 1 por tanque. |
+| **ShieldAbsorbed** | Evento de un impacto absorbido por el escudo. Reemplaza a `TankHit`: el tanque no pierde vida. |
+| **powerUpRng** | `fork('powerup')` que `runMatch`/`createSession` pasan a `step()`. Sin él no aparecen power-ups. |
+| **Golden** | Log de eventos de la seed 7 guardado antes de la feature (`src/runner/golden/seed-7.json`). |
+| **Cue** | Un sonido (`fire`, `hit`, `explosion`, `win`, `lose`, `powerup-spawn`, `powerup-collect`, `shield`) y su volumen, derivado de los eventos. |
 | **Last standing** | La única condición de fin: queda ≤ 1 tanque vivo. Si mueren todos a la vez, es empate (`winnerId: null`). |
 | **Arena** | Un mapa (`arena-30`, `arena-20`) o la vista 3D (`Arena3D`). |

@@ -25,3 +25,5 @@ Bot Arena: juego 3D de tanques, 1 jugador contra 3 bots, para demos en vivo con 
 - `src/contract.ts` sin una spec (y nunca con lógica).
 - `src/play/`: solo conecta piezas; la lógica de juego va en `engine/`.
 - Las reglas de ESLint: no se desactivan para que un cambio pase.
+- El pre-commit (`.githooks/`): nunca `--no-verify`. Si falla, se arregla el código.
+- `src/runner/golden/seed-7.json`: no se regenera para que un test pase. Si cambia, es una regresión.

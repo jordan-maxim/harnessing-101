@@ -1,5 +1,8 @@
 # Spec: power-ups
 
+**Estado: implementada** en `mi-harness` (PU-1 a PU-6 en `done`; PU-7 queda como `later`). Esta spec
+describe el código tal como quedó.
+
 ## Objetivo
 Los power-ups dan una ventaja temporal. El primero es un **escudo que absorbe un disparo**.
 
@@ -40,7 +43,7 @@ _Se completa durante la implementación: cuánto dura el escudo, cada cuánto ap
 
 - **Impacto con escudo** _(decisión humana)_: se emite solo `ShieldAbsorbed`, sin `TankHit`, porque el
   tanque no pierde vida. El render y el audio reaccionan a `ShieldAbsorbed`.
-- **Encendido y apagado** _(decisión humana)_: es una opción de `createState`/`runMatch` y viene
+- **Encendido y apagado** _(decisión humana)_: es una opción de `runMatch`/`createSession` y viene
   **apagada por defecto**, así que las partidas headless y el golden de la seed 7 no cambian. El juego
   en el navegador la enciende.
   Forma _(decisión de implementación, para que todas las piezas coincidan)_:
@@ -48,7 +51,7 @@ _Se completa durante la implementación: cuánto dura el escudo, cada cuánto ap
   con `options?: { powerUps?: boolean }`. `createState` no cambia (ver la decisión del worker más abajo).
 - **Aparición** _(decisión humana)_: aparece 1 escudo cada N ticks, solo si no hay ninguno en el mapa
   (máximo 1 a la vez). Es determinista con su propio `fork('powerup')`. N es una constante del motor.
-  Se usa N = 25 ticks (≈ 5.5 s), el valor sugerido. TODO (humano): ajustarlo jugando.
+  N es `SPAWN_INTERVAL = 25` ticks (≈ 5.5 s) en `src/engine/powerups.ts`. TODO (humano): ajustarlo jugando.
 - **Casilla libre** _(decisión humana)_: cualquier casilla dentro de la grilla que no sea muro, ni la
   casilla de un tanque vivo, ni la de otro power-up. Los tanques destruidos no bloquean.
 - **Sin acumulación** _(decisión humana)_: un tanque que ya tiene escudo pasa por encima sin recogerlo y
@@ -75,6 +78,25 @@ _Se completa durante la implementación: cuánto dura el escudo, cada cuánto ap
   `TankMoved` en la casilla, y `PowerUpCollected` va justo después de ese `TankMoved`. Un tanque que ya
   está parado sobre un power-up (pasó con escudo y luego lo perdió) no lo recoge hasta volver a entrar.
 
+- **Visual** _(designer, 2.ª revisión)_: la gema y la burbuja son magenta `#ff4dff`, no cian, porque el
+  cian se confundía con los tanques azul y verde. Valores en `src/render/theme.ts` (`powerUp`, `shield`).
+- **Sonido** _(@worker-audio)_: tres cues nuevos (`powerup-spawn`, `powerup-collect`, `shield`) con
+  volumen por distancia. El de `shield` reemplaza al de impacto. Valores en `audioConfig.powerUp`.
+
+## Dónde se prueba cada criterio
+| Criterio | Test |
+|---|---|
+| 1 Determinismo del spawn | `src/engine/powerups.test.ts` › power-up spawn (same seed, free cell) y `scripts/simulate` |
+| 2 Recoger | `src/engine/powerups.test.ts` › power-up pickup (enters the cell / shielded rolls over) |
+| 3 El escudo absorbe | `src/engine/fire.test.ts` › shield (absorbs, two hits, same-tick pickup) |
+| 4 Los destruidos no recogen | `src/engine/powerups.test.ts` › destroyed tank never collects y `scripts/simulate` |
+| 5 Sin regresión | `src/runner/golden.test.ts` (seed 7, solo `events`) |
+| 6 Llegada simultánea | `src/engine/powerups.test.ts` › two tanks entering the same cell |
+
 ## Preguntas abiertas
-Las hizo el agente en el Paso 2 y el artículo no las responde.
-- Todas respondidas (ver Decisiones). Solo queda ajustar N jugando.
+Las 25 preguntas del Paso 2 están respondidas (ver Decisiones). Quedan las del playtest:
+- TODO (humano): ajustar N jugando.
+- TODO (humano): balance. Un autopilot con puntería perfecta les ganó a 3 hunters solo en 6 de 20 seeds.
+  ¿El jugador humano puede ganar? (ver `docs/product.md`, criterio de éxito)
+- TODO (humano): la cámara de seguimiento casi nunca muestra dónde está el escudo, y el HUD no muestra
+  quién lo tiene. ¿Hace falta un indicador? Sería una spec nueva.

@@ -28,6 +28,8 @@ bots en una cuadrícula con muros. **Gana el último tanque en pie**, y no hay l
 - Configuración por URL: `bots`, `you` (posición del humano), `seed`, `map`.
 - Mapas: `arena-30` (default) y `arena-20`, simétricos para que ningún spawn tenga ventaja.
 - Bots: `hunter` (persigue al humano y dispara cuando lo tiene en línea) y `wanderer` (aleatorio).
+- Power-ups: cada ~5.5 s aparece un escudo en el mapa. El tanque que lo recoge aguanta un disparo sin
+  perder vida (`specs/powerups.md`). Los bots todavía no los buscan.
 
 ## Fuera de alcance
 - Multijugador: hay un solo humano.

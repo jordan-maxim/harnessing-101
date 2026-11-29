@@ -12,6 +12,7 @@
 | Proyectiles en vuelo por tanque | 1 | `engine/fire.ts` |
 | Duración de un tick | 220 ms | `play/main.ts` |
 | Fin | ≤ 1 tanque vivo; si mueren todos a la vez, empate | `engine/ending.ts` |
+| Power-up (escudo) | 1 cada 25 ticks si no hay ninguno, en casilla libre; absorbe 1 disparo | `engine/powerups.ts`, `engine/fire.ts` |
 
 - La resolución es simultánea: todos declaran su acción y se resuelve todo junto.
 - Colisiones: dos tanques no pueden terminar en la misma celda ni intercambiarse. En ese caso se bloquea
@@ -31,12 +32,16 @@
 - Cámara en tercera persona: 4.6 u detrás y 4.4 u arriba, mira 3 u hacia adelante, FOV 55, con suavizado.
 - El movimiento se interpola entre ticks (`render/motion.ts`). El juego solo conoce celdas enteras.
 - Efectos: destello de impacto (260 ms) y explosión (650 ms).
+- Power-ups: gema magenta `#ff4dff` que flota y gira sobre un disco. El escudo es una burbuja magenta
+  translúcida (opacidad 0.16) que deja ver el color del tanque y destella al absorber. El magenta reemplazó
+  al cian, que el designer rechazó porque se confundía con los tanques azul y verde.
 - TODO (humano): ¿hay una guía visual o una referencia de marca? ¿Accesibilidad para daltonismo?
   ¿Tamaños mínimos concretos para leer desde el fondo?
 
 ## Sonido
 - Todo se sintetiza con Web Audio y arranca tras el primer gesto del usuario (restricción del navegador).
-- Cues: `fire`, `hit`, `explosion`, `win`, `lose`. El volumen baja con la distancia al tanque del humano
+- Cues: `fire`, `hit`, `explosion`, `win`, `lose`, `powerup-spawn`, `powerup-collect` y `shield` (que
+  reemplaza a `hit` cuando el escudo absorbe). El volumen baja con la distancia al tanque del humano
   (alcance de 24 celdas, mínimo 0.15).
 - Música: un loop Am–F–C–G a 112 bpm, con bajo y arpegio. Hay un zumbido de motor más agudo al moverse.
 - TODO (humano): ¿la música debe cambiar con la intensidad de la partida o queda fija?
