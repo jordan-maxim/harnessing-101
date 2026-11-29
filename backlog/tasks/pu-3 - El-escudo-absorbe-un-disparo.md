@@ -1,11 +1,11 @@
 ---
 id: PU-3
 title: El escudo absorbe un disparo
-status: testing
+status: done
 assignee:
   - '@worker-motor'
 created_date: '2026-11-29T02:34:16Z'
-updated_date: '2026-11-29T02:41:01Z'
+updated_date: '2026-11-29T02:41:23Z'
 labels:
   - engine
 dependencies: []
@@ -33,7 +33,5 @@ Toca: src/engine/fire.ts (+ fire.test.ts). No toca: contract, render, audio, pla
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Absorb rule in src/engine/fire.ts (hit()). Deviation: step.ts also touched (outside the task's file list), minimally: it creates the shared shieldsUsed set in FireContext (like hp) and clears shield on the final tanks. Without it a used shield could not persist or be shared across the tick's projectiles. Tests in fire.test.ts, incl. same-tick pickup protects.
-
-Review: pass. Shielded hit -> only ShieldAbsorbed, projectile consumed, shield cleared in returned state via local shieldsUsed (no input mutation). Hits resolve in array order (in-flight then new by id), never string-sorted. Same-tick pickup protects (tested). step.ts touch accepted: required for sharing/persisting.
+game-tester: scripts/check y scripts/simulate en verde.
 <!-- SECTION:NOTES:END -->

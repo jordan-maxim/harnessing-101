@@ -1,11 +1,11 @@
 ---
 id: PU-2
 title: Recoger el escudo al entrar en la casilla
-status: testing
+status: done
 assignee:
   - '@worker-motor'
 created_date: '2026-11-29T02:34:15Z'
-updated_date: '2026-11-29T02:41:01Z'
+updated_date: '2026-11-29T02:41:23Z'
 labels:
   - engine
 dependencies: []
@@ -34,7 +34,5 @@ Toca: src/engine/powerups.ts, src/engine/step.ts. No toca: contract, fire.ts, re
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-collectPowerUp in src/engine/powerups.ts, called from step.ts only for tanks that actually moved; PowerUpCollected is pushed right after that tank's TankMoved. Decision (in spec): pickup only on entering; a tank already standing on a power-up (e.g. rolled over it shielded, later lost the shield) does not collect until it enters a power-up cell again. Tests in src/engine/powerups.test.ts.
-
-Review: pass. Pickup only on an unblocked TankMoved, event right after it, sorted by tank id. Criteria 2/4/6 tested. Note: hp guard in collectPowerUp is unreachable (dead tanks never get an intent); criterion 4 holds via step's filter.
+game-tester: scripts/check y scripts/simulate en verde.
 <!-- SECTION:NOTES:END -->

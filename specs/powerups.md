@@ -44,8 +44,8 @@ _Se completa durante la implementación: cuánto dura el escudo, cada cuánto ap
   **apagada por defecto**, así que las partidas headless y el golden de la seed 7 no cambian. El juego
   en el navegador la enciende.
   Forma _(decisión de implementación, para que todas las piezas coincidan)_:
-  `createState(map, botNames, options?: { powerUps?: boolean })`,
-  `runMatch(bots, seed, tickLimit, map?, options?)` y `createSession(bots, humanIndex, seed, map?, options?)`.
+  `runMatch(bots, seed, tickLimit, map?, options?)` y `createSession(bots, humanIndex, seed, map?, options?)`,
+  con `options?: { powerUps?: boolean }`. `createState` no cambia (ver la decisión del worker más abajo).
 - **Aparición** _(decisión humana)_: aparece 1 escudo cada N ticks, solo si no hay ninguno en el mapa
   (máximo 1 a la vez). Es determinista con su propio `fork('powerup')`. N es una constante del motor.
   Se usa N = 25 ticks (≈ 5.5 s), el valor sugerido. TODO (humano): ajustarlo jugando.

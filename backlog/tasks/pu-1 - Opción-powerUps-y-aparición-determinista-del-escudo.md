@@ -1,11 +1,11 @@
 ---
 id: PU-1
 title: Opción powerUps y aparición determinista del escudo
-status: testing
+status: done
 assignee:
   - '@worker-motor'
 created_date: '2026-11-29T02:34:14Z'
-updated_date: '2026-11-29T02:41:01Z'
+updated_date: '2026-11-29T02:41:23Z'
 labels:
   - engine
 dependencies: []
@@ -33,7 +33,5 @@ Toca: src/engine/powerups.ts (nuevo), src/engine/state.ts, src/engine/step.ts, s
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Spawn in src/engine/powerups.ts, wired via step() 4th arg powerUpRng and runMatch options. Deviation: src/engine/state.ts untouched; createState takes no options because frozen GameState has no field to keep the flag (see spec Decisiones). Tests: src/engine/powerups.test.ts; golden unchanged and green; scripts/simulate 100 seeds ok.
-
-Review: pass. Spawn uses only fork('powerup').fork('tick:N'), order-independent free-cell scan, max 1; golden unchanged and green; step pure. Deviation (no createState option, flag = optional powerUpRng on step) accepted: GameState is frozen. Nit: specs/powerups.md 'Forma' line still says createState(map, botNames, options?) and contradicts the new Decisión; fix the spec text.
+game-tester: scripts/check y scripts/simulate en verde.
 <!-- SECTION:NOTES:END -->
