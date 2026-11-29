@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { GameMap } from '../contract';
 import type { Frame } from './frame';
-import { projectilePoint, tankPose } from './motion';
+import { absorbedTankIds, diffIds, projectilePoint, tankPose, wave } from './motion';
 import { tankColor, theme } from './theme';
 import { cameraRig, cellCenter, type GridPose } from './world';
 
@@ -20,6 +20,7 @@ export interface Arena3D {
 interface TankView {
   group: THREE.Group;
   materials: THREE.MeshStandardMaterial[];
+  shield: THREE.Mesh;
 }
 
 interface Effect {
@@ -44,6 +45,9 @@ export function createArena3D(canvas: HTMLCanvasElement, map: GameMap, followInd
 
   const tankViews = new Map<string, TankView>();
   const projectileMeshes = new Map<string, THREE.Mesh>();
+  const powerUpViews = new Map<string, THREE.Group>();
+  const powerUpGeometry = new THREE.OctahedronGeometry(theme.powerUp.size / 2);
+  const powerUpDisc = new THREE.CircleGeometry(theme.powerUp.discRadius, 24);
   const effects: Effect[] = [];
   const projectileGeometry = new THREE.SphereGeometry(theme.projectile.radius, 12, 12);
   const effectGeometry = new THREE.SphereGeometry(0.5, 16, 16);
@@ -89,6 +93,8 @@ export function createArena3D(canvas: HTMLCanvasElement, map: GameMap, followInd
     let followed: GridPose | null = null;
     const hitIds = new Set(frame.events.flatMap((e) => (e.type === 'TankHit' ? [e.tankId] : [])));
     const flash = Math.max(0, 1 - (now - turnStartedAt) / theme.effects.hitFlashMs);
+    const absorbed = absorbedTankIds(frame);
+    const absorbFlash = Math.max(0, 1 - (now - turnStartedAt) / theme.shield.absorbMs);
 
     frame.tanks.forEach((tank, index) => {
       let view = tankViews.get(tank.id);
@@ -106,6 +112,15 @@ export function createArena3D(canvas: HTMLCanvasElement, map: GameMap, followInd
 
       const glow = hitIds.has(tank.id) ? flash : 0;
       for (const material of view.materials) material.emissive.setScalar(glow);
+
+      // Shield bubble: steady pulse while held; flares on the tick it absorbs a shot
+      // (the tank has already lost the shield in that frame, so it fades out).
+      const flare = absorbed.has(tank.id) ? absorbFlash : 0;
+      const pulse = theme.shield.pulseAmplitude * wave(now, theme.shield.pulseMs);
+      view.shield.visible = tank.hp > 0 && (tank.shield || flare > 0);
+      view.shield.scale.setScalar(1 + pulse + flare * 0.4);
+      (view.shield.material as THREE.MeshBasicMaterial).opacity =
+        theme.shield.opacity + (theme.shield.absorbOpacity - theme.shield.opacity) * flare;
 
       if (index === followIndex && tank.hp > 0) followed = pose;
     });
@@ -134,6 +149,46 @@ export function createArena3D(canvas: HTMLCanvasElement, map: GameMap, followInd
       (mesh.material as THREE.Material).dispose();
       projectileMeshes.delete(id);
     }
+  }
+
+  function updatePowerUps(frame: Frame, now: number): void {
+    const { add, remove } = diffIds(powerUpViews.keys(), frame.powerUps.map((p) => p.id));
+    for (const id of remove) {
+      const group = powerUpViews.get(id);
+      if (group) scene.remove(group);
+      powerUpViews.delete(id);
+    }
+    for (const id of add) {
+      const group = buildPowerUp();
+      powerUpViews.set(id, group);
+      scene.add(group);
+    }
+    const { powerUp } = theme;
+    for (const item of frame.powerUps) {
+      const group = powerUpViews.get(item.id);
+      if (!group) continue;
+      const center = cellCenter(item.position.x, item.position.y);
+      group.position.set(center.x, 0, center.z);
+      const gem = group.children[0];
+      if (gem) {
+        gem.position.y = powerUp.hover + powerUp.bobAmplitude * wave(now, powerUp.bobMs);
+        gem.rotation.y = (now / powerUp.spinMs) * Math.PI * 2;
+      }
+    }
+  }
+
+  function buildPowerUp(): THREE.Group {
+    const group = new THREE.Group();
+    const color = theme.colors.powerUp;
+    group.add(new THREE.Mesh(powerUpGeometry, new THREE.MeshBasicMaterial({ color })));
+    const disc = new THREE.Mesh(
+      powerUpDisc,
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.45 }),
+    );
+    disc.rotation.x = -Math.PI / 2;
+    disc.position.y = 0.03;
+    group.add(disc, new THREE.PointLight(color, theme.powerUp.light, 3).translateY(theme.powerUp.hover));
+    return group;
   }
 
   function updateEffects(now: number): void {
@@ -196,6 +251,7 @@ export function createArena3D(canvas: HTMLCanvasElement, map: GameMap, followInd
 
       const followed = updateTanks(frame, previous, t, now);
       updateProjectiles(frame, previous, t);
+      updatePowerUps(frame, now);
       updateEffects(now);
       updateCamera(followed, dt);
       renderer.render(scene, camera);
@@ -287,5 +343,13 @@ function buildTank(color: string): TankView {
     part.castShadow = true;
     group.add(part);
   }
-  return { group, materials: [bodyMaterial, turretMaterial] };
+
+  const shield = new THREE.Mesh(
+    new THREE.SphereGeometry(theme.shield.radius, 20, 16),
+    new THREE.MeshBasicMaterial({ color: theme.colors.shield, transparent: true, opacity: theme.shield.opacity, depthWrite: false }),
+  );
+  shield.position.y = tank.bodyHeight / 2 + 0.1;
+  shield.visible = false;
+  group.add(shield);
+  return { group, materials: [bodyMaterial, turretMaterial], shield };
 }

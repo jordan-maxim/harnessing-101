@@ -11,6 +11,8 @@ export const theme = {
     tanks: ['#ff4d4d', '#4da6ff', '#ffd93d', '#5cff7a'],
     explosion: '#ff9a3d',
     hit: '#ffffff',
+    powerUp: '#3dffe0',
+    shield: '#3dffe0',
   },
 
   /** Sizes in world units; one grid cell is 1 x 1. */
@@ -30,6 +32,11 @@ export const theme = {
     /** Where the camera goes once the player's tank is destroyed. */
     overviewHeight: 30,
   },
+
+  /** Floor pickup: a tall, bobbing, spinning gem on a glowing disc, readable from far away. */
+  powerUp: { size: 0.55, hover: 0.7, bobAmplitude: 0.15, bobMs: 1400, spinMs: 2400, discRadius: 0.45, light: 2.5 },
+  /** Bubble around a tank that holds a shield; it flares when it absorbs a shot. */
+  shield: { radius: 0.85, opacity: 0.32, pulseAmplitude: 0.06, pulseMs: 900, absorbOpacity: 0.9, absorbMs: 450 },
 
   effects: {
     hitFlashMs: 260,
